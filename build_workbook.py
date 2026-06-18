@@ -219,9 +219,10 @@ widths(ws,[4,24,9,9,15,10]); ws.freeze_panes="A5"
 
 # ============================================================ 7. STATUS
 ws=wb.create_sheet("Status & Cancellations")
-title(ws,"Order Status Mix by Platform","Cancelled/Returned vs Valid — operational quality signal.")
+title(ws,"Order Status Mix by Platform",
+      "Cancel/return RATE is per order ID (each order counts once). 'Item lines' = line-item count, shown for reference only.")
 hr=4
-for i,c in enumerate(["Platform","Status","Orders","Lines"],1): ws.cell(row=hr,column=i,value=c)
+for i,c in enumerate(["Platform","Status","Orders","Item lines"],1): ws.cell(row=hr,column=i,value=c)
 style_header(ws,hr,4)
 r=hr+1
 for d in ords["status_mix"]:
@@ -231,7 +232,19 @@ for d in ords["status_mix"]:
 for rr in range(hr+1,r):
     for c in [3,4]: ws.cell(row=rr,column=c).number_format=money
     for c in range(1,5): ws.cell(row=rr,column=c).border=border
-widths(ws,[12,12,10,10]); ws.freeze_panes="A5"
+# per-order cancel/return rate summary
+r+=1
+ws.cell(row=r,column=1,value="Cancel / return rate (per order ID)").font=Font(bold=True,size=12,color=NAVY); r+=1
+for i,c in enumerate(["Platform","Cancelled/returned orders","Total orders","Rate (per order)"],1): ws.cell(row=r,column=i,value=c)
+style_header(ws,r,4); r+=1
+for p in ["Shopee","TikTok","Lazada"]:
+    v=ords["cancel_rate"][p]
+    ws.cell(row=r,column=1,value=p); ws.cell(row=r,column=2,value=v["cancelled_returned_orders"]).number_format=money
+    ws.cell(row=r,column=3,value=v["total_orders"]).number_format=money
+    ws.cell(row=r,column=4,value=v["rate_per_order"]/100).number_format=pct
+    for c in range(1,5): ws.cell(row=r,column=c).border=border
+    r+=1
+widths(ws,[14,24,14,16]); ws.freeze_panes="A5"
 
 # ============================================================ 8. ANALYTICS
 ws=wb.create_sheet("Analytics")

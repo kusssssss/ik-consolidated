@@ -84,7 +84,7 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
   <div class="kpi"><div class="l">GMV</div><div class="v">Rp 1.13 B</div><div class="s">valid orders</div></div>
   <div class="kpi"><div class="l">Valid orders</div><div class="v">13,598</div><div class="s">Avg order Rp 83k</div></div>
   <div class="kpi"><div class="l">Units sold</div><div class="v">95,516</div><div class="s">pieces shipped</div></div>
-  <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">Rp 197 Jt</div><div class="s">lost would-be GMV (14.2% of orders)</div></div>
+  <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">Rp 197 Jt</div><div class="s">lost would-be GMV (14.2% of orders, per order ID)</div></div>
   <div class="kpi"><div class="l">Repeat-buyer revenue</div><div class="v" style="color:#0f766e">50%</div><div class="s">of Shopee revenue (B2B/wholesale)</div></div>
 </div>
 
@@ -111,8 +111,8 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cTake" role="img" aria-label="Take rate trend"></canvas></div></div>
   </section>
   <section style="margin:0">
-    <h2>Cancellation / return rate</h2>
-    <p class="note">Cancel / return rate by platform — Lazada 48.9%, TikTok 16.0%, Shopee 13.1%.</p>
+    <h2>Cancellation / return rate <span style="font-weight:400;font-size:13px;color:#9aa0a8">(per order)</span></h2>
+    <p class="note">Share of <strong>orders</strong> (by order ID, not line item) cancelled or returned — Lazada 48.9%, TikTok 16.0%, Shopee 13.1%.</p>
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cCanc" role="img" aria-label="Cancellation rate by platform"></canvas></div></div>
   </section>
 </div>
@@ -306,7 +306,7 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 </section>
 
 <div class="caveat">
-<strong>Method &amp; caveats.</strong> Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
+<strong>Method &amp; caveats.</strong> Cancellation / return rate is computed <strong>per order ID</strong> (each order counts once regardless of how many line items it has), not per line item. Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
 </div>
 
 <footer>

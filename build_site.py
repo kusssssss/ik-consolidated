@@ -84,14 +84,12 @@ java={"DKI JAKARTA","JAWA BARAT","BANTEN","JAWA TIMUR","JAWA TENGAH","DI YOGYAKA
 java_share=sum(g["revenue"] for g in ords["geography"] if g["province"] in java)/geo_total*100
 top3_share=sum(g["revenue"] for g in ords["geography"][:3])/geo_total*100
 
-# ---- cancellation
-sm=pd.DataFrame(ords["status_mix"])
-def crate(p):
-    sub=sm[sm.platform==p]; tot_o=sub["orders"].sum()
-    canc=sub[sub.status.isin(["Cancelled","Returned"])]["orders"].sum()
-    return round(100*canc/tot_o,1) if tot_o else 0
-cr_sh,cr_tt,cr_lz=crate("Shopee"),crate("TikTok"),crate("Lazada")
-blended_cr=round(100*sm[sm.status.isin(["Cancelled","Returned"])]["orders"].sum()/sm["orders"].sum(),1)
+# ---- cancellation (PER ORDER ID — authoritative field from engine_orders)
+cr=ords["cancel_rate"]
+cr_sh,cr_tt,cr_lz=cr["Shopee"]["rate_per_order"],cr["TikTok"]["rate_per_order"],cr["Lazada"]["rate_per_order"]
+_canc=sum(v["cancelled_returned_orders"] for v in cr.values())
+_tot=sum(v["total_orders"] for v in cr.values())
+blended_cr=round(100*_canc/_tot,1)
 aov=tot["gmv"]/tot["valid_orders"]
 
 # ---- monthly P&L table (orders + payout)
@@ -268,7 +266,7 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
   <div class="kpi"><div class="l">GMV</div><div class="v">{jt(tot['gmv'])}</div><div class="s">valid orders</div></div>
   <div class="kpi"><div class="l">Valid orders</div><div class="v">{tot['valid_orders']:,}</div><div class="s">Avg order {jt(aov)}</div></div>
   <div class="kpi"><div class="l">Units sold</div><div class="v">{int(tot['units']):,}</div><div class="s">pieces shipped</div></div>
-  <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">{jt(cc_lost_total)}</div><div class="s">lost would-be GMV ({blended_cr}% of orders)</div></div>
+  <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">{jt(cc_lost_total)}</div><div class="s">lost would-be GMV ({blended_cr}% of orders, per order ID)</div></div>
   <div class="kpi"><div class="l">Repeat-buyer revenue</div><div class="v" style="color:#0f766e">{sh_repshare:.0f}%</div><div class="s">of Shopee revenue (B2B/wholesale)</div></div>
 </div>
 
@@ -295,8 +293,8 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cTake" role="img" aria-label="Take rate trend"></canvas></div></div>
   </section>
   <section style="margin:0">
-    <h2>Cancellation / return rate</h2>
-    <p class="note">Cancel / return rate by platform — Lazada {cr_lz}%, TikTok {cr_tt}%, Shopee {cr_sh}%.</p>
+    <h2>Cancellation / return rate <span style="font-weight:400;font-size:13px;color:#9aa0a8">(per order)</span></h2>
+    <p class="note">Share of <strong>orders</strong> (by order ID, not line item) cancelled or returned — Lazada {cr_lz}%, TikTok {cr_tt}%, Shopee {cr_sh}%.</p>
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cCanc" role="img" aria-label="Cancellation rate by platform"></canvas></div></div>
   </section>
 </div>
@@ -370,7 +368,7 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 </section>
 
 <div class="caveat">
-<strong>Method &amp; caveats.</strong> Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
+<strong>Method &amp; caveats.</strong> Cancellation / return rate is computed <strong>per order ID</strong> (each order counts once regardless of how many line items it has), not per line item. Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
 </div>
 
 <footer>

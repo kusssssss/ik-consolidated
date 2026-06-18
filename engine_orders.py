@@ -104,9 +104,24 @@ m_plat=valid.groupby(["month","platform"]).agg(
     orders=("order_id","nunique"), units=("qty","sum"), gmv=("revenue","sum")).reset_index()
 m_plat["aov"]=m_plat["gmv"]/m_plat["orders"]
 
-# ---- status mix per platform
-status_mix=df.groupby(["platform","status"]).agg(
-    lines=("order_id","count"), orders=("order_id","nunique")).reset_index()
+# ---- status mix per platform (PER ORDER ID, not per line item)
+# collapse each order to ONE status: Valid if any line valid, else Returned, else Cancelled
+def order_status(g):
+    if (g=="Valid").any(): return "Valid"
+    if (g=="Returned").any(): return "Returned"
+    return "Cancelled"
+ord_status=df.groupby(["platform","order_id"])["status"].apply(order_status).reset_index()
+lines_by=df.groupby(["platform","status"]).size().reset_index(name="lines")
+orders_by=ord_status.groupby(["platform","status"]).size().reset_index(name="orders")
+status_mix=orders_by.merge(lines_by,on=["platform","status"],how="left").fillna({"lines":0})
+status_mix["lines"]=status_mix["lines"].astype(int)
+# explicit per-order cancellation/return rate per platform
+cancel_rate={}
+for p in ord_status.platform.unique():
+    s=ord_status[ord_status.platform==p]
+    tot=len(s); canc=s.status.isin(["Cancelled","Returned"]).sum()
+    cancel_rate[p]=dict(total_orders=int(tot),cancelled_returned_orders=int(canc),
+                        rate_per_order=round(100*canc/tot,1) if tot else 0)
 
 # ---- cancellation rate per platform/month
 cm=df.groupby(["month","platform","status"])["order_id"].nunique().reset_index()
@@ -126,6 +141,7 @@ geo=valid.groupby("province").agg(orders=("order_id","nunique"),revenue=("revenu
 out=dict(
     monthly_platform=m_plat.to_dict("records"),
     status_mix=status_mix.to_dict("records"),
+    cancel_rate=cancel_rate,
     cancel=cancel.to_dict("records"),
     top_products=top_prod.head(25).to_dict("records"),
     top_skus=top_sku.head(25).to_dict("records"),
@@ -138,6 +154,9 @@ with open(f"{OUT}/orders_aggregates.json","w") as fp:
 df.to_parquet(f"{OUT}/orders_all.parquet") if False else None
 
 def rp(x): return f"{x:,.0f}"
+print("\n=== CANCEL/RETURN RATE (PER ORDER ID) ===")
+for p,v in cancel_rate.items():
+    print(f"  {p}: {v['cancelled_returned_orders']}/{v['total_orders']} orders = {v['rate_per_order']}%")
 print("\n=== MONTHLY GMV / UNITS / ORDERS (valid) ===")
 for p in ["Shopee","TikTok","Lazada"]:
     print(f"\n{p}:")

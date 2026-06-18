@@ -125,46 +125,63 @@
     {
       "platform": "Lazada",
       "status": "Cancelled",
-      "lines": 192,
-      "orders": 68
+      "orders": 68,
+      "lines": 192
     },
     {
       "platform": "Lazada",
       "status": "Valid",
-      "lines": 243,
-      "orders": 71
+      "orders": 71,
+      "lines": 243
     },
     {
       "platform": "Shopee",
       "status": "Cancelled",
-      "lines": 2748,
-      "orders": 1462
+      "orders": 1462,
+      "lines": 2748
     },
     {
       "platform": "Shopee",
       "status": "Returned",
-      "lines": 75,
-      "orders": 34
+      "orders": 34,
+      "lines": 75
     },
     {
       "platform": "Shopee",
       "status": "Valid",
-      "lines": 21229,
-      "orders": 9881
+      "orders": 9881,
+      "lines": 21229
     },
     {
       "platform": "TikTok",
       "status": "Cancelled",
-      "lines": 1216,
-      "orders": 695
+      "orders": 695,
+      "lines": 1216
     },
     {
       "platform": "TikTok",
       "status": "Valid",
-      "lines": 6772,
-      "orders": 3646
+      "orders": 3646,
+      "lines": 6772
     }
   ],
+  "cancel_rate": {
+    "Lazada": {
+      "total_orders": 139,
+      "cancelled_returned_orders": 68,
+      "rate_per_order": 48.9
+    },
+    "Shopee": {
+      "total_orders": 11377,
+      "cancelled_returned_orders": 1496,
+      "rate_per_order": 13.1
+    },
+    "TikTok": {
+      "total_orders": 4341,
+      "cancelled_returned_orders": 695,
+      "rate_per_order": 16.0
+    }
+  },
   "cancel": [
     {
       "month": "2026-01",
