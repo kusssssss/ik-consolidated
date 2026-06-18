@@ -35,7 +35,7 @@ th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #eef0f3}
 th:first-child,td:first-child{text-align:left}
 th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#8a9099;font-weight:600;border-bottom:1.5px solid #d9dce1}
 td.pf{font-weight:600} .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
-.neg{color:#c2410c} .pos{color:#0f766e;font-weight:600} .cov{color:#9aa0a8;font-size:12px}
+.neg{color:#c2410c;font-weight:600} .pos{color:#0f766e;font-weight:600} .cov{color:#9aa0a8;font-size:12px} .prog{color:#b45309}
 tr.tot td{border-top:2px solid #d9dce1;font-weight:700;background:#fafbfc}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
@@ -78,10 +78,10 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="l">Net revenue</div><div class="v">Rp 1.12 B</div><div class="s">settlement-report revenue</div></div>
-  <div class="kpi"><div class="l">Platform fees</div><div class="v" style="color:#c2410c">Rp 236 Jt</div><div class="s">21.2% blended take rate</div></div>
-  <div class="kpi"><div class="l">Net payout (cash)</div><div class="v" style="color:#0f766e">Rp 880 Jt</div><div class="s">released to seller</div></div>
-  <div class="kpi"><div class="l">GMV</div><div class="v">Rp 1.13 B</div><div class="s">valid orders</div></div>
+  <div class="kpi"><div class="l">Gross sales (GMV)</div><div class="v">Rp 1.13 B</div><div class="s">total transacted</div></div>
+  <div class="kpi"><div class="l">Platform take (core)</div><div class="v">11.9%</div><div class="s">Rp 134 Jt mandatory fees</div></div>
+  <div class="kpi"><div class="l">Opt-in programs</div><div class="v" style="color:#b45309">9.0%</div><div class="s">Rp 102 Jt free-ship/promo you fund</div></div>
+  <div class="kpi"><div class="l">Net payout (cash)</div><div class="v" style="color:#0f766e">Rp 880 Jt</div><div class="s">after all deductions (20.9%)</div></div>
   <div class="kpi"><div class="l">Valid orders</div><div class="v">13,598</div><div class="s">Avg order Rp 83k</div></div>
   <div class="kpi"><div class="l">Units sold</div><div class="v">95,516</div><div class="s">pieces shipped</div></div>
   <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">Rp 197 Jt</div><div class="s">lost would-be GMV (14.2% of orders, per order ID)</div></div>
@@ -90,10 +90,10 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 
 <section>
   <h2>Per-platform economics</h2>
-  <p class="note">Revenue, fees and payout come straight from each marketplace's settlement report (authoritative). Take rate = fees &divide; revenue.</p>
+  <p class="note">Take rate = fees &divide; <strong>gross sales (GMV)</strong>. <strong>Core take</strong> = the platform's mandatory cut (commission + admin + processing + transaction). <strong>Programs</strong> = opt-in fees you choose to fund (Shopee free-shipping/promo XTRA, TikTok exclusive-access/affiliate). <strong>All-in</strong> = both. Figures from each marketplace's settlement report.</p>
   <div class="card"><table>
-    <thead><tr><th>Platform</th><th>Net revenue</th><th>Platform fees</th><th>Take</th><th>Net payout</th><th>Coverage</th></tr></thead>
-    <tbody><tr><td class='pf'><span class='dot' style='background:#EE4D2D'></span>Shopee</td><td>Rp 894 Jt</td><td class='neg'>Rp 189 Jt</td><td>21.1%</td><td class='pos'>Rp 705 Jt</td><td class='cov'>IK1 Jan–Apr + IK2 Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#10b981'></span>TikTok</td><td>Rp 222 Jt</td><td class='neg'>Rp 47 Jt</td><td>21.3%</td><td class='pos'>Rp 174 Jt</td><td class='cov'>Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#3B82F6'></span>Lazada</td><td>Rp 1.4 Jt</td><td class='neg'>Rp 321k</td><td>22.6%</td><td class='pos'>Rp 1.1 Jt</td><td class='cov'>Jan–May</td></tr><tr class='tot'><td class='pf'>Total</td><td>Rp 1.12 B</td><td class='neg'>Rp 236 Jt</td><td>21.2%</td><td class='pos'>Rp 880 Jt</td><td class='cov'>Jan–May 2026</td></tr></tbody>
+    <thead><tr><th>Platform</th><th>Gross sales (GMV)</th><th>Core take</th><th>Programs (opt-in)</th><th>All-in</th><th>Net payout</th><th>Coverage</th></tr></thead>
+    <tbody><tr><td class='pf'><span class='dot' style='background:#EE4D2D'></span>Shopee</td><td>Rp 897 Jt</td><td>11.0%</td><td class='prog'>10.1%</td><td class='neg'>21.0%</td><td class='pos'>Rp 705 Jt</td><td class='cov'>IK1 Jan–Apr + IK2 Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#10b981'></span>TikTok</td><td>Rp 231 Jt</td><td>15.5%</td><td class='prog'>4.9%</td><td class='neg'>20.4%</td><td class='pos'>Rp 174 Jt</td><td class='cov'>Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#3B82F6'></span>Lazada</td><td>Rp 1.4 Jt</td><td>13.3%</td><td class='prog'>9.4%</td><td class='neg'>22.6%</td><td class='pos'>Rp 1.1 Jt</td><td class='cov'>Jan–May</td></tr><tr class='tot'><td class='pf'>Total</td><td>Rp 1.13 B</td><td>11.9%</td><td class='prog'>9.0%</td><td class='neg'>20.9%</td><td class='pos'>Rp 880 Jt</td><td class='cov'>Jan–May 2026</td></tr></tbody>
   </table></div>
 </section>
 
@@ -106,8 +106,8 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 
 <div class="grid2" style="margin-top:34px">
   <section style="margin:0">
-    <h2>Take rate is creeping up</h2>
-    <p class="note">Effective platform take rose ~2 pts in 5 months on both Shopee and TikTok.</p>
+    <h2>All-in deduction rate is creeping up</h2>
+    <p class="note">Total deductions (core + programs) as % of revenue rose ~2 pts in 5 months on both Shopee and TikTok.</p>
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cTake" role="img" aria-label="Take rate trend"></canvas></div></div>
   </section>
   <section style="margin:0">
@@ -118,9 +118,9 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 </div>
 
 <section>
-  <h2>Where the Rp 236 Jt in fees went</h2>
-  <p class="note">Shopee's <em>Biaya Administrasi + Layanan</em> alone is Rp 172 Jt — 73% of all fees paid across every platform. This is the #1 cost lever.</p>
-  <div class="card"><div class="chartbox" style="height:300px"><canvas id="cFees" role="img" aria-label="Largest fee components"></canvas></div></div>
+  <h2>Where the Rp 236 Jt in total deductions went</h2>
+  <p class="note"><span style="color:#b45309;font-weight:600">Amber = opt-in programs</span> you choose to fund (~43% of all fees, Rp 102 Jt); grey = the platforms' mandatory cut. Shopee's free-shipping/promo XTRA (Rp 90 Jt) is the single biggest line — and the most controllable.</p>
+  <div class="card"><div class="chartbox" style="height:300px"><canvas id="cFees" role="img" aria-label="Largest fee components, opt-in vs mandatory"></canvas></div></div>
 </section>
 
 <section>
@@ -306,7 +306,7 @@ footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:1
 </section>
 
 <div class="caveat">
-<strong>Method &amp; caveats.</strong> Cancellation / return rate is computed <strong>per order ID</strong> (each order counts once regardless of how many line items it has), not per line item. Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
+<strong>Method &amp; caveats.</strong> Take rate is fees &divide; <strong>gross sales (GMV)</strong> (each platform's settlement-period gross order value). <strong>Core take</strong> = mandatory platform fees (commission + administration + order-processing + transaction); <strong>programs</strong> = opt-in fees the seller elects (Shopee Gratis Ongkir / Promo XTRA = <em>Biaya Layanan</em>; TikTok exclusive-access + affiliate). Cancellation / return rate is per <strong>order ID</strong> (each order counts once, not per line item). Fees / payout from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
 </div>
 
 <footer>
@@ -336,7 +336,7 @@ new Chart(cTake,{type:'line',data:{labels:ML,datasets:[
 new Chart(cCanc,{type:'bar',data:{labels:['Shopee','TikTok','Lazada'],datasets:[{data:[13.1,16.0,48.9],backgroundColor:[SH,TT,LZ]}]},
  options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'%'}}},
   plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.parsed.y+'% cancelled/returned'}}}}});
-new Chart(cFees,{type:'bar',data:{labels:["Shopee admin + service", "TikTok commission", "Shopee order-processing", "TikTok exclusive-access", "TikTok order-processing", "Shopee promo/voucher", "Shopee commission", "Shopee transaction"],datasets:[{data:[172.5, 32.8, 12.2, 8.7, 4.4, 3.4, 2.2, 1.5],backgroundColor:["#EE4D2D", "#10b981", "#EE4D2D", "#10b981", "#10b981", "#EE4D2D", "#EE4D2D", "#EE4D2D"]}]},
+new Chart(cFees,{type:'bar',data:{labels:["Shopee free-ship / promo XTRA  (opt-in)", "Shopee administration", "TikTok platform commission", "Shopee order-processing", "TikTok dynamic commission", "TikTok exclusive-access  (opt-in)", "TikTok order-processing", "Shopee commission", "Shopee transaction", "TikTok affiliate  (opt-in)"],datasets:[{data:[90.4, 82.0, 19.2, 12.2, 12.1, 8.7, 4.4, 2.2, 1.5, 1.4],backgroundColor:["#b45309", "#475569", "#475569", "#475569", "#475569", "#b45309", "#475569", "#475569", "#475569", "#b45309"]}]},
  options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}},y:{grid:{display:false},ticks:{color:txt,font:{size:11}}}},
   plugins:{...base.plugins,tooltip:{callbacks:{label:c=>MM(c.parsed.x)}}}}});
 new Chart(cProd,{type:'bar',data:{labels:["Kancing Lubang 4 LUSINAN Orli Button | K\u2026", "Kancing Kerang Putih LUSINAN | SEMUA UKU\u2026", "Tassel Premium Rumbai Tali Panjang 135cm\u2026", "Kancing 4 Lubang LUSINAN Orli Button | K\u2026", "Mutiara Jahit MGB ORI Matsuno Glass Bead\u2026", "Kristal Cangkang Rectangle Rhinestone 13\u2026", "Kancing Metal Premium Kancing Jamur Dall\u2026", "Kancing Gold Metal Impor GRADE A Anti Ka\u2026", "Kancing 4 Lubang SATUAN | Aksesoris Kanc\u2026", "Kancing Cheongsam Satin Polos | Kancing \u2026"],datasets:[{data:[22.1, 18.5, 15.8, 14.9, 14.8, 14.6, 12.3, 11.9, 11.5, 10.1],backgroundColor:["#EE4D2D", "#EE4D2D", "#7C3AED", "#EE4D2D", "#7C3AED", "#7C3AED", "#EE4D2D", "#EE4D2D", "#EE4D2D", "#EE4D2D"]}]},

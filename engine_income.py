@@ -190,6 +190,32 @@ tt_month=tt_det.groupby("m").agg(orders=("orders","sum"),
     fee_total=("fee_total","sum")).reset_index().sort_values("m")
 results["tiktok_detail_monthly"]=tt_month.to_dict("records")
 
+# ---- TAKE-RATE MODEL: fees measured vs GROSS SALES (GMV), split core (mandatory) vs opt-in programs
+# Shopee program = Biaya Layanan (opt-in XTRA: Gratis Ongkir XTRA + Promo XTRA). Core = the rest.
+# TikTok program = exclusive-access + affiliate(+ads) + shipping. Core = platform + dynamic commission + processing.
+# Lazada program = Free Shipping Max + LazKoin promo/discount + sponsored affiliate. Core = commission + transaction + processing.
+def _pct(a,b): return round(100*a/b,1) if b else 0
+S=results["shopee_summary"]; T=results["tiktok_blocks"]; Lz=results["lazada_monthly"]
+sh_gmv=sum(v["subtotal_orders"] for v in S.values())
+sh_core=sum(abs(v["fee_commission_ams"])+abs(v["fee_administration"])+abs(v["fee_order_process"])+abs(v["fee_transaction"])+abs(v["shipping_net"]) for v in S.values())
+sh_prog=sum(abs(v["fee_service"]) for v in S.values()); sh_pay=sum(v["net_payout"] for v in S.values())
+tt_gmv=sum(b["subtotal_after_disc"] for b in T)
+tt_core=sum(abs(b["fee_commission_platform"])+abs(b["fee_commission_dynamic"])+abs(b["fee_order_process"]) for b in T)
+tt_prog=sum(abs(b["fee_exclusive_access"])+abs(b["fee_affiliate"])+abs(b["fee_affiliate_ads"])+abs(b["shipping_self"]) for b in T)
+tt_pay=sum(b["settlement"] for b in T)
+lz_gmv=sum(r.get("Omset Penjualan",0) for r in Lz)
+lz_core=sum(abs(r.get("Komisi",0))+abs(r.get("Biaya Transaksi",0))+abs(r.get("Order Processing Fee",0)) for r in Lz)
+lz_prog=sum(abs(r.get("Biaya Free Shipping Max",0))+abs(r.get("Biaya Promosi Diskon LazKoin",0))+abs(r.get("Biaya Afiliasi Bersponsor",0))+abs(r.get("Diskon LazKoin",0)) for r in Lz)
+lz_pay=sum(r["net_payout"] for r in Lz)
+tm={}
+for nm,gmv,core,prog,pay in [("Shopee",sh_gmv,sh_core,sh_prog,sh_pay),("TikTok",tt_gmv,tt_core,tt_prog,tt_pay),("Lazada",lz_gmv,lz_core,lz_prog,lz_pay)]:
+    tm[nm]=dict(gross_sales=round(gmv),core_fees=round(core),program_fees=round(prog),total_fees=round(core+prog),
+        net_payout=round(pay),core_take=_pct(core,gmv),program_take=_pct(prog,gmv),allin_take=_pct(core+prog,gmv))
+G=sh_gmv+tt_gmv+lz_gmv; C=sh_core+tt_core+lz_core; P=sh_prog+tt_prog+lz_prog
+tm["TOTAL"]=dict(gross_sales=round(G),core_fees=round(C),program_fees=round(P),total_fees=round(C+P),
+    net_payout=round(sh_pay+tt_pay+lz_pay),core_take=_pct(C,G),program_take=_pct(P,G),allin_take=_pct(C+P,G))
+results["take_model"]=tm
+
 with open(f"{OUT}/income_aggregates.json","w") as f:
     json.dump(results, f, indent=2, default=str)
 

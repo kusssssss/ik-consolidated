@@ -308,5 +308,47 @@
       "revenue": 42939014.0,
       "fee_total": -10221426.0
     }
-  ]
+  ],
+  "take_model": {
+    "Shopee": {
+      "gross_sales": 897113186,
+      "core_fees": 98384644,
+      "program_fees": 90435629,
+      "total_fees": 188820273,
+      "net_payout": 704934547,
+      "core_take": 11.0,
+      "program_take": 10.1,
+      "allin_take": 21.0
+    },
+    "TikTok": {
+      "gross_sales": 231049937,
+      "core_fees": 35722932,
+      "program_fees": 11377893,
+      "total_fees": 47100825,
+      "net_payout": 174384515,
+      "core_take": 15.5,
+      "program_take": 4.9,
+      "allin_take": 20.4
+    },
+    "Lazada": {
+      "gross_sales": 1418299,
+      "core_fees": 187953,
+      "program_fees": 133061,
+      "total_fees": 321014,
+      "net_payout": 1097285,
+      "core_take": 13.3,
+      "program_take": 9.4,
+      "allin_take": 22.6
+    },
+    "TOTAL": {
+      "gross_sales": 1129581422,
+      "core_fees": 134295529,
+      "program_fees": 101946583,
+      "total_fees": 236242112,
+      "net_payout": 880416347,
+      "core_take": 11.9,
+      "program_take": 9.0,
+      "allin_take": 20.9
+    }
+  }
 }

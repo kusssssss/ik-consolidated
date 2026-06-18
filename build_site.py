@@ -30,6 +30,11 @@ def plat_econ():
 econ=plat_econ()
 tot_rev=sum(r[1] for r in econ); tot_fee=sum(r[2] for r in econ); tot_pay=sum(r[3] for r in econ)
 take=tot_fee/tot_rev
+# ---- take-rate model: fees vs GROSS SALES (GMV), split core (mandatory) vs opt-in programs
+TM=inc["take_model"]; TMT=TM["TOTAL"]
+gmv_gross=TMT["gross_sales"]; core_fees=TMT["core_fees"]; prog_fees=TMT["program_fees"]
+core_take=TMT["core_take"]; prog_take=TMT["program_take"]; allin_take=TMT["allin_take"]
+cov_map={"Shopee":"IK1 Jan–Apr + IK2 Jan–May","TikTok":"Jan–May","Lazada":"Jan–May"}
 
 # ---- orders totals + monthly
 mp=pd.DataFrame(ords["monthly_platform"])
@@ -48,22 +53,31 @@ tt1=round(100*(T[0]["revenue_total"]-T[0]["settlement"])/T[0]["revenue_total"],1
 tt2=round(100*(T[1]["revenue_total"]-T[1]["settlement"])/T[1]["revenue_total"],1)
 tt_take=[tt1,tt1,tt1,tt2,tt2]
 
-# ---- fee components (largest drivers)
-sh_admin=sum(v["fee_administration"]+v["fee_service"] for v in S.values())
-sh_proc=sum(v["fee_order_process"] for v in S.values())
-sh_comm=sum(v["fee_commission_ams"] for v in S.values())
-sh_txn=sum(v["fee_transaction"] for v in S.values())
-sh_promo=sum(v["voucher_subsidy"] for v in S.values())
-tt_comm=sum(b["fee_commission_platform"]+b["fee_commission_dynamic"]+b["fee_affiliate"]+b["fee_affiliate_ads"] for b in T)
-tt_excl=sum(b["fee_exclusive_access"] for b in T)
-tt_proc=sum(b["fee_order_process"] for b in T)
-fee_labels=["Shopee admin + service","TikTok commission","Shopee order-processing",
-            "TikTok exclusive-access","TikTok order-processing","Shopee promo/voucher",
-            "Shopee commission","Shopee transaction"]
-fee_vals=[m(abs(sh_admin)),m(abs(tt_comm)),m(abs(sh_proc)),m(abs(tt_excl)),
-          m(abs(tt_proc)),m(abs(sh_promo)),m(abs(sh_comm)),m(abs(sh_txn))]
-fee_cols=["#EE4D2D","#10b981","#EE4D2D","#10b981","#10b981","#EE4D2D","#EE4D2D","#EE4D2D"]
-admin_share=abs(sh_admin)/tot_fee*100
+# ---- fee components (split core/mandatory vs opt-in programs)
+sh_service=sum(abs(v["fee_service"]) for v in S.values())            # Biaya Layanan = opt-in XTRA
+sh_admin_only=sum(abs(v["fee_administration"]) for v in S.values())  # mandatory
+sh_proc=sum(abs(v["fee_order_process"]) for v in S.values())
+sh_comm=sum(abs(v["fee_commission_ams"]) for v in S.values())
+sh_txn=sum(abs(v["fee_transaction"]) for v in S.values())
+tt_plat=sum(abs(b["fee_commission_platform"]) for b in T)
+tt_dyn=sum(abs(b["fee_commission_dynamic"]) for b in T)
+tt_excl=sum(abs(b["fee_exclusive_access"]) for b in T)               # opt-in
+tt_proc=sum(abs(b["fee_order_process"]) for b in T)
+tt_aff=sum(abs(b["fee_affiliate"])+abs(b["fee_affiliate_ads"]) for b in T)  # opt-in
+_fi=[("Shopee free-ship / promo XTRA  (opt-in)",sh_service,True),
+     ("Shopee administration",sh_admin_only,False),
+     ("Shopee order-processing",sh_proc,False),
+     ("TikTok platform commission",tt_plat,False),
+     ("TikTok dynamic commission",tt_dyn,False),
+     ("TikTok exclusive-access  (opt-in)",tt_excl,True),
+     ("TikTok order-processing",tt_proc,False),
+     ("Shopee commission",sh_comm,False),
+     ("TikTok affiliate  (opt-in)",tt_aff,True),
+     ("Shopee transaction",sh_txn,False)]
+_fi=sorted(_fi,key=lambda x:-x[1])
+fee_labels=[x[0] for x in _fi]; fee_vals=[m(x[1]) for x in _fi]
+fee_cols=["#b45309" if x[2] else "#475569" for x in _fi]
+prog_share=100*prog_fees/tot_fee
 
 # ---- top products
 prods=ords["top_products"][:10]
@@ -162,11 +176,18 @@ def play_groups():
     return out
 
 def econ_rows():
+    dotc={'Shopee':'#EE4D2D','TikTok':'#10b981','Lazada':'#3B82F6'}
     out=""
-    for name,rev,fee,pay,cov in econ:
-        tr=fee/rev*100 if rev else 0
-        out+=f"<tr><td class='pf'><span class='dot' style='background:{ {'Shopee':'#EE4D2D','TikTok':'#10b981','Lazada':'#3B82F6'}[name] }'></span>{name}</td><td>{jt(rev)}</td><td class='neg'>{jt(fee)}</td><td>{tr:.1f}%</td><td class='pos'>{jt(pay)}</td><td class='cov'>{cov}</td></tr>"
-    out+=f"<tr class='tot'><td class='pf'>Total</td><td>{jt(tot_rev)}</td><td class='neg'>{jt(tot_fee)}</td><td>{take*100:.1f}%</td><td class='pos'>{jt(tot_pay)}</td><td class='cov'>Jan–May 2026</td></tr>"
+    for name in ["Shopee","TikTok","Lazada"]:
+        m=TM[name]
+        out+=(f"<tr><td class='pf'><span class='dot' style='background:{dotc[name]}'></span>{name}</td>"
+              f"<td>{jt(m['gross_sales'])}</td><td>{m['core_take']:.1f}%</td>"
+              f"<td class='prog'>{m['program_take']:.1f}%</td><td class='neg'>{m['allin_take']:.1f}%</td>"
+              f"<td class='pos'>{jt(m['net_payout'])}</td><td class='cov'>{cov_map[name]}</td></tr>")
+    out+=(f"<tr class='tot'><td class='pf'>Total</td><td>{jt(TMT['gross_sales'])}</td>"
+          f"<td>{TMT['core_take']:.1f}%</td><td class='prog'>{TMT['program_take']:.1f}%</td>"
+          f"<td class='neg'>{TMT['allin_take']:.1f}%</td><td class='pos'>{jt(TMT['net_payout'])}</td>"
+          f"<td class='cov'>Jan–May 2026</td></tr>")
     return out
 def prod_table():
     out=""
@@ -217,7 +238,7 @@ th,td{{text-align:right;padding:8px 10px;border-bottom:1px solid #eef0f3}}
 th:first-child,td:first-child{{text-align:left}}
 th{{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#8a9099;font-weight:600;border-bottom:1.5px solid #d9dce1}}
 td.pf{{font-weight:600}} .dot{{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}}
-.neg{{color:#c2410c}} .pos{{color:#0f766e;font-weight:600}} .cov{{color:#9aa0a8;font-size:12px}}
+.neg{{color:#c2410c;font-weight:600}} .pos{{color:#0f766e;font-weight:600}} .cov{{color:#9aa0a8;font-size:12px}} .prog{{color:#b45309}}
 tr.tot td{{border-top:2px solid #d9dce1;font-weight:700;background:#fafbfc}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 .signals{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}}
@@ -260,10 +281,10 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="l">Net revenue</div><div class="v">{jt(tot_rev)}</div><div class="s">settlement-report revenue</div></div>
-  <div class="kpi"><div class="l">Platform fees</div><div class="v" style="color:#c2410c">{jt(tot_fee)}</div><div class="s">{take*100:.1f}% blended take rate</div></div>
-  <div class="kpi"><div class="l">Net payout (cash)</div><div class="v" style="color:#0f766e">{jt(tot_pay)}</div><div class="s">released to seller</div></div>
-  <div class="kpi"><div class="l">GMV</div><div class="v">{jt(tot['gmv'])}</div><div class="s">valid orders</div></div>
+  <div class="kpi"><div class="l">Gross sales (GMV)</div><div class="v">{jt(gmv_gross)}</div><div class="s">total transacted</div></div>
+  <div class="kpi"><div class="l">Platform take (core)</div><div class="v">{core_take:.1f}%</div><div class="s">{jt(core_fees)} mandatory fees</div></div>
+  <div class="kpi"><div class="l">Opt-in programs</div><div class="v" style="color:#b45309">{prog_take:.1f}%</div><div class="s">{jt(prog_fees)} free-ship/promo you fund</div></div>
+  <div class="kpi"><div class="l">Net payout (cash)</div><div class="v" style="color:#0f766e">{jt(tot_pay)}</div><div class="s">after all deductions ({allin_take:.1f}%)</div></div>
   <div class="kpi"><div class="l">Valid orders</div><div class="v">{tot['valid_orders']:,}</div><div class="s">Avg order {jt(aov)}</div></div>
   <div class="kpi"><div class="l">Units sold</div><div class="v">{int(tot['units']):,}</div><div class="s">pieces shipped</div></div>
   <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">{jt(cc_lost_total)}</div><div class="s">lost would-be GMV ({blended_cr}% of orders, per order ID)</div></div>
@@ -272,9 +293,9 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 
 <section>
   <h2>Per-platform economics</h2>
-  <p class="note">Revenue, fees and payout come straight from each marketplace's settlement report (authoritative). Take rate = fees &divide; revenue.</p>
+  <p class="note">Take rate = fees &divide; <strong>gross sales (GMV)</strong>. <strong>Core take</strong> = the platform's mandatory cut (commission + admin + processing + transaction). <strong>Programs</strong> = opt-in fees you choose to fund (Shopee free-shipping/promo XTRA, TikTok exclusive-access/affiliate). <strong>All-in</strong> = both. Figures from each marketplace's settlement report.</p>
   <div class="card"><table>
-    <thead><tr><th>Platform</th><th>Net revenue</th><th>Platform fees</th><th>Take</th><th>Net payout</th><th>Coverage</th></tr></thead>
+    <thead><tr><th>Platform</th><th>Gross sales (GMV)</th><th>Core take</th><th>Programs (opt-in)</th><th>All-in</th><th>Net payout</th><th>Coverage</th></tr></thead>
     <tbody>{econ_rows()}</tbody>
   </table></div>
 </section>
@@ -288,8 +309,8 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 
 <div class="grid2" style="margin-top:34px">
   <section style="margin:0">
-    <h2>Take rate is creeping up</h2>
-    <p class="note">Effective platform take rose ~2 pts in 5 months on both Shopee and TikTok.</p>
+    <h2>All-in deduction rate is creeping up</h2>
+    <p class="note">Total deductions (core + programs) as % of revenue rose ~2 pts in 5 months on both Shopee and TikTok.</p>
     <div class="card"><div class="chartbox" style="height:240px"><canvas id="cTake" role="img" aria-label="Take rate trend"></canvas></div></div>
   </section>
   <section style="margin:0">
@@ -300,9 +321,9 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 </div>
 
 <section>
-  <h2>Where the {jt(tot_fee)} in fees went</h2>
-  <p class="note">Shopee's <em>Biaya Administrasi + Layanan</em> alone is {jt(abs(sh_admin))} — {admin_share:.0f}% of all fees paid across every platform. This is the #1 cost lever.</p>
-  <div class="card"><div class="chartbox" style="height:300px"><canvas id="cFees" role="img" aria-label="Largest fee components"></canvas></div></div>
+  <h2>Where the {jt(tot_fee)} in total deductions went</h2>
+  <p class="note"><span style="color:#b45309;font-weight:600">Amber = opt-in programs</span> you choose to fund (~{prog_share:.0f}% of all fees, {jt(prog_fees)}); grey = the platforms' mandatory cut. Shopee's free-shipping/promo XTRA ({jt(sh_service)}) is the single biggest line — and the most controllable.</p>
+  <div class="card"><div class="chartbox" style="height:300px"><canvas id="cFees" role="img" aria-label="Largest fee components, opt-in vs mandatory"></canvas></div></div>
 </section>
 
 <section>
@@ -368,7 +389,7 @@ footer{{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:
 </section>
 
 <div class="caveat">
-<strong>Method &amp; caveats.</strong> Cancellation / return rate is computed <strong>per order ID</strong> (each order counts once regardless of how many line items it has), not per line item. Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
+<strong>Method &amp; caveats.</strong> Take rate is fees &divide; <strong>gross sales (GMV)</strong> (each platform's settlement-period gross order value). <strong>Core take</strong> = mandatory platform fees (commission + administration + order-processing + transaction); <strong>programs</strong> = opt-in fees the seller elects (Shopee Gratis Ongkir / Promo XTRA = <em>Biaya Layanan</em>; TikTok exclusive-access + affiliate). Cancellation / return rate is per <strong>order ID</strong> (each order counts once, not per line item). Fees / payout from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
 </div>
 
 <footer>
@@ -431,6 +452,6 @@ new Chart(cGaov,{{type:'bar',data:{{labels:{J(gaov_labels)},datasets:[{{data:{J(
 with open(f"{OUT}/index.html","w") as f:
     f.write(PAGE)
 print("wrote index.html  (",len(PAGE),"bytes )")
-print(f"Totals: rev {jt(tot_rev)}  fees {jt(tot_fee)}  payout {jt(tot_pay)}  take {take*100:.1f}%")
-print(f"admin share of fees {admin_share:.1f}%  java share {java_share:.1f}%  top3 {top3_share:.1f}%")
+print(f"GMV {jt(gmv_gross)}  core take {core_take}%  programs {prog_take}%  all-in {allin_take}%  payout {jt(tot_pay)}")
+print(f"prog share of fees {prog_share:.0f}%  java share {java_share:.1f}%  top3 {top3_share:.1f}%")
 print(f"cancel: SH {cr_sh} TT {cr_tt} LZ {cr_lz} blended {blended_cr}")

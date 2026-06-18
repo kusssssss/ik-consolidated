@@ -58,44 +58,38 @@ def cancel_rate(plat):
     return canc/tot if tot else 0
 
 # ============================================================ 1. EXEC SUMMARY
+TM=inc["take_model"]
 ws=wb.active; ws.title="Exec Summary"
 title(ws,"Istana Kancing — Consolidated Marketplace P&L (Jan–May 2026)",
-      "All currency IDR. Revenue/Fees/Payout from platform settlement reports (authoritative). GMV/units/orders from order exports.")
+      "IDR. Take rate = fees ÷ gross sales (GMV). Core = mandatory platform cut; Programs = opt-in fees you fund (free-ship/promo, affiliate); All-in = both.")
 hr=4
-cols=["Platform","Net Revenue","Platform Fees","Net Payout (cash)","Take Rate","GMV (orders)","Valid Orders","Units","Cancel Rate","Coverage"]
+cols=["Platform","Gross sales (GMV)","Core take","Programs (opt-in)","All-in","Net Payout (cash)","Valid Orders","Units","Cancel rate (per order)","Coverage"]
 for i,c in enumerate(cols,1): ws.cell(row=hr,column=i,value=c)
 style_header(ws,hr,len(cols))
 mp=pd.DataFrame(ords["monthly_platform"])
 def plat_orders(p):
-    sub=mp[mp.platform==p]
-    return sub["orders"].sum(), sub["units"].sum(), sub["gmv"].sum()
-rowsdata=[]
-for p,(tot,cov) in [("Shopee",(shopee_platform_totals(),"IK1 Jan–Apr + IK2 Jan–May")),
-                    ("TikTok",(tiktok_platform_totals(),"Jan–May")),
-                    ("Lazada",(lazada_platform_totals(),"Jan–May"))]:
-    rev,fee,pay=tot
-    o,u,g=plat_orders(p)
-    rowsdata.append([p,rev,fee,pay,(fee/rev if rev else 0),g,o,u,cancel_rate(p),cov])
-# totals row
-tr=[sum(r[i] for r in rowsdata) for i in range(1,4)]
-totrev,totfee,totpay=tr
-gmv_t=sum(r[5] for r in rowsdata); ord_t=sum(r[6] for r in rowsdata); u_t=sum(r[7] for r in rowsdata)
+    sub=mp[mp.platform==p]; return sub["orders"].sum(), sub["units"].sum()
+cov={"Shopee":"IK1 Jan–Apr + IK2 Jan–May","TikTok":"Jan–May","Lazada":"Jan–May"}
 r=hr+1
-for d in rowsdata:
-    for i,v in enumerate(d,1): ws.cell(row=r,column=i,value=v)
+for p in ["Shopee","TikTok","Lazada"]:
+    m=TM[p]; o,u=plat_orders(p); cr=ords["cancel_rate"][p]["rate_per_order"]/100
+    vals=[p,m["gross_sales"],m["core_take"]/100,m["program_take"]/100,m["allin_take"]/100,
+          m["net_payout"],o,u,cr,cov[p]]
+    for i,v in enumerate(vals,1): ws.cell(row=r,column=i,value=v)
     r+=1
-# total
-ws.cell(row=r,column=1,value="TOTAL")
-ws.cell(row=r,column=2,value=totrev); ws.cell(row=r,column=3,value=totfee)
-ws.cell(row=r,column=4,value=totpay); ws.cell(row=r,column=5,value=(totfee/totrev if totrev else 0))
-ws.cell(row=r,column=6,value=gmv_t); ws.cell(row=r,column=7,value=ord_t); ws.cell(row=r,column=8,value=u_t)
+m=TM["TOTAL"]; ord_t=sum(plat_orders(p)[0] for p in ["Shopee","TikTok","Lazada"])
+u_t=sum(plat_orders(p)[1] for p in ["Shopee","TikTok","Lazada"])
+_cr=ords["cancel_rate"]; blcr=sum(_cr[p]["cancelled_returned_orders"] for p in _cr)/sum(_cr[p]["total_orders"] for p in _cr)
+tvals=["TOTAL",m["gross_sales"],m["core_take"]/100,m["program_take"]/100,m["allin_take"]/100,
+       m["net_payout"],ord_t,u_t,blcr,"Jan–May 2026"]
+for i,v in enumerate(tvals,1): ws.cell(row=r,column=i,value=v)
 for c in range(1,11):
     cell=ws.cell(row=r,column=c); cell.font=bold; cell.fill=PatternFill("solid",fgColor=LT)
 for rr in range(hr+1,r+1):
-    for c in [2,3,4,6,7,8]: ws.cell(row=rr,column=c).number_format=money
-    ws.cell(row=rr,column=5).number_format=pct; ws.cell(row=rr,column=9).number_format=pct
+    for c in [2,6,7,8]: ws.cell(row=rr,column=c).number_format=money
+    for c in [3,4,5,9]: ws.cell(row=rr,column=c).number_format=pct
     for c in range(1,11): ws.cell(row=rr,column=c).border=border
-widths(ws,[12,16,15,17,11,16,13,12,11,28])
+widths(ws,[12,18,11,16,9,17,13,12,18,28])
 ws.freeze_panes="A5"
 
 # ============================================================ 2. FEES DETAIL
@@ -336,11 +330,12 @@ notes=[
  ("Generated from raw marketplace exports in ~/Downloads/IK Dashboard Data (2026).",sub_font),
  ("",None),
  ("DEFINITIONS",bold),
- ("Net Revenue = platform settlement-report revenue (Shopee 'Total Pendapatan', TikTok 'Total Pendapatan', Lazada sum of 'Omset Penjualan'). Net of refunds & seller discounts.",None),
- ("Platform Fees = Net Revenue − Net Payout. The all-in deduction the marketplace keeps (commission + admin + service + transaction + order-processing + net shipping + promo/affiliate).",None),
- ("Net Payout = cash actually released to the seller ('Total yang Dilepas' / 'Jumlah penyelesaian pembayaran').",None),
- ("Take Rate = Platform Fees / Net Revenue.",None),
- ("GMV = gross merchandise value from order exports (line subtotal after discount), valid (non-cancelled) orders only. Differs from settlement revenue due to timing & refunds.",None),
+ ("Gross sales (GMV) = each platform's settlement-period gross order value (Shopee 'Subtotal Pesanan', TikTok 'Subtotal setelah diskon penjual', Lazada 'Omset Penjualan'). The take-rate denominator.",None),
+ ("Take Rate = platform fees ÷ gross sales (GMV).",None),
+ ("Core take = the platform's MANDATORY cut: commission + administration + order-processing + transaction (+ net shipping).",None),
+ ("Programs (opt-in) = fees the seller ELECTS to fund: Shopee Gratis Ongkir / Promo XTRA ('Biaya Layanan'); TikTok exclusive-access + affiliate; Lazada Free Shipping Max + LazKoin promos. Controllable — not a platform charge.",None),
+ ("All-in = Core + Programs. Net Payout = cash released to seller ('Total yang Dilepas' / 'Jumlah penyelesaian pembayaran').",None),
+ ("Cancel/return rate = cancelled or returned orders ÷ total orders, computed PER ORDER ID (each order counts once, not per line item).",None),
  ("",None),
  ("SOURCES",bold),
  ("Shopee IK1: JAN-APR combined income report + monthly order exports (Jan-Apr). No May data for IK1.",None),
@@ -362,5 +357,5 @@ ws.column_dimensions["A"].width=140
 fn=f"{OUT}/IK_Consolidated_Jan-May2026.xlsx"
 wb.save(fn)
 print("saved",fn)
-print(f"Totals: Revenue {totrev:,.0f}  Fees {totfee:,.0f}  Payout {totpay:,.0f}  Take {totfee/totrev*100:.1f}%")
-print(f"GMV {gmv_t:,.0f}  Orders {ord_t:,.0f}  Units {u_t:,.0f}")
+_t=TM["TOTAL"]
+print(f"GMV {_t['gross_sales']:,.0f}  core {_t['core_take']}%  programs {_t['program_take']}%  all-in {_t['allin_take']}%  payout {_t['net_payout']:,.0f}")
