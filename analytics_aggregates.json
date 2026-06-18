@@ -1,0 +1,368 @@
+{
+  "price_realization": {
+    "Shopee": {
+      "actual_gmv": 911535496,
+      "list_value": 1521449790,
+      "anchor_discount": 609914294,
+      "anchor_pct": 40.1,
+      "cash_voucher": 10865844,
+      "cash_voucher_pct": 1.2
+    },
+    "TikTok": {
+      "actual_gmv": 212698293,
+      "seller_discount": 5893525,
+      "seller_discount_pct": 2.8
+    },
+    "Lazada": {
+      "actual_gmv": 3105302,
+      "seller_discount": -31755,
+      "seller_discount_pct": -1.0
+    }
+  },
+  "repeat_customers": {
+    "Shopee": {
+      "customers": 7680,
+      "repeat_customers": 1214,
+      "repeat_rate": 15.8,
+      "repeat_rev_share": 49.5,
+      "orders_per_customer": 1.29,
+      "top10_customer_share": 9.6
+    },
+    "TikTok": {
+      "customers": 2973,
+      "repeat_customers": 396,
+      "repeat_rate": 13.3,
+      "repeat_rev_share": 37.6,
+      "orders_per_customer": 1.22,
+      "top10_customer_share": 7.2
+    },
+    "Lazada": {
+      "customers": 63,
+      "repeat_customers": 7,
+      "repeat_rate": 11.1,
+      "repeat_rev_share": 20.6,
+      "orders_per_customer": 1.11,
+      "top10_customer_share": 37.9
+    }
+  },
+  "sku_pareto": {
+    "total_skus": 4873,
+    "skus_for_80pct": 1269,
+    "pct_skus_for_80": 26.0,
+    "dead_skus": 2782,
+    "dead_gmv": 104532229,
+    "dead_share": 9.3
+  },
+  "aov_decomp": [
+    {
+      "month": "2026-01",
+      "orders": 2222,
+      "aov": 109395,
+      "gmv": 243075993
+    },
+    {
+      "month": "2026-02",
+      "orders": 2427,
+      "aov": 96422,
+      "gmv": 234016684
+    },
+    {
+      "month": "2026-03",
+      "orders": 2303,
+      "aov": 83960,
+      "gmv": 193358790
+    },
+    {
+      "month": "2026-04",
+      "orders": 2141,
+      "aov": 87557,
+      "gmv": 187460492
+    },
+    {
+      "month": "2026-05",
+      "orders": 788,
+      "aov": 68050,
+      "gmv": 53623537
+    }
+  ],
+  "fee_by_ordersize": [
+    {
+      "band": "< Rp 20k",
+      "orders": 2236,
+      "avg_value": 12150,
+      "fee_pct": 30.0,
+      "value_share": 3.1
+    },
+    {
+      "band": "Rp 20\u201350k",
+      "orders": 3052,
+      "avg_value": 32826,
+      "fee_pct": 23.2,
+      "value_share": 11.3
+    },
+    {
+      "band": "Rp 50\u2013100k",
+      "orders": 2096,
+      "avg_value": 69599,
+      "fee_pct": 21.4,
+      "value_share": 16.5
+    },
+    {
+      "band": "Rp 100\u2013250k",
+      "orders": 1597,
+      "avg_value": 151705,
+      "fee_pct": 20.4,
+      "value_share": 27.4
+    },
+    {
+      "band": "> Rp 250k",
+      "orders": 663,
+      "avg_value": 556932,
+      "fee_pct": 19.6,
+      "value_share": 41.7
+    }
+  ],
+  "cancellation": {
+    "Shopee": {
+      "cancelled_orders": 1496,
+      "lost_gmv": 149758611,
+      "rate": 13.1
+    },
+    "TikTok": {
+      "cancelled_orders": 695,
+      "lost_gmv": 43749744,
+      "rate": 16.0
+    },
+    "Lazada": {
+      "cancelled_orders": 68,
+      "lost_gmv": 3119663,
+      "rate": 48.9
+    },
+    "total_lost_gmv": 196628018
+  },
+  "cancel_reasons": {
+    "Shopee": [
+      {
+        "reason": "Dibatalkan secara otomatis oleh sistem Shopee. Alasan: Pesanan belum d",
+        "orders": 390
+      },
+      {
+        "reason": "Dibatalkan oleh Pembeli. Alasan: Ubah Pesanan yang Ada",
+        "orders": 280
+      },
+      {
+        "reason": "Dibatalkan oleh Pembeli. Alasan: Perlu mengubah pesanan",
+        "orders": 134
+      },
+      {
+        "reason": "Dibatalkan oleh Pembeli. Alasan: Lainnya/ berubah pikiran",
+        "orders": 116
+      },
+      {
+        "reason": "Dibatalkan oleh Pembeli. Alasan: Perlu mengubah alamat pengiriman",
+        "orders": 89
+      }
+    ],
+    "TikTok": [
+      {
+        "reason": "Tidak perlu lagi",
+        "orders": 295
+      },
+      {
+        "reason": "Pesanan dibatalkan karena pembeli terlambat membayar",
+        "orders": 123
+      },
+      {
+        "reason": "Perlu mengubah metode pembayaran",
+        "orders": 59
+      },
+      {
+        "reason": "Pengiriman paket gagal",
+        "orders": 54
+      },
+      {
+        "reason": "Pesanan dibuat secara tidak sengaja",
+        "orders": 32
+      }
+    ]
+  },
+  "geo_aov": [
+    {
+      "province": "Dki Jakarta",
+      "orders": 3678,
+      "gmv": 329456238,
+      "aov": 89575
+    },
+    {
+      "province": "Jawa Barat",
+      "orders": 3243,
+      "gmv": 215417958,
+      "aov": 66426
+    },
+    {
+      "province": "Banten",
+      "orders": 2398,
+      "gmv": 185075397,
+      "aov": 77179
+    },
+    {
+      "province": "Jawa Timur",
+      "orders": 1309,
+      "gmv": 97820318,
+      "aov": 74729
+    },
+    {
+      "province": "Jawa Tengah",
+      "orders": 883,
+      "gmv": 53859621,
+      "aov": 60996
+    },
+    {
+      "province": "Bali",
+      "orders": 249,
+      "gmv": 53466206,
+      "aov": 214724
+    },
+    {
+      "province": "Sumatera Utara",
+      "orders": 209,
+      "gmv": 29156165,
+      "aov": 139503
+    },
+    {
+      "province": "Lampung",
+      "orders": 147,
+      "gmv": 16780875,
+      "aov": 114156
+    },
+    {
+      "province": "Sulawesi Selatan",
+      "orders": 97,
+      "gmv": 16330133,
+      "aov": 168352
+    },
+    {
+      "province": "Riau",
+      "orders": 152,
+      "gmv": 13948997,
+      "aov": 91770
+    },
+    {
+      "province": "Kepulauan Riau",
+      "orders": 87,
+      "gmv": 13768772,
+      "aov": 158262
+    },
+    {
+      "province": "Sumatera Selatan",
+      "orders": 166,
+      "gmv": 13618087,
+      "aov": 82037
+    }
+  ],
+  "day_of_week": [
+    {
+      "day": "Mon",
+      "orders": 2108,
+      "gmv": 172351867
+    },
+    {
+      "day": "Tue",
+      "orders": 2011,
+      "gmv": 170565720
+    },
+    {
+      "day": "Wed",
+      "orders": 2084,
+      "gmv": 180143666
+    },
+    {
+      "day": "Thu",
+      "orders": 2051,
+      "gmv": 181243024
+    },
+    {
+      "day": "Fri",
+      "orders": 1852,
+      "gmv": 159745429
+    },
+    {
+      "day": "Sat",
+      "orders": 1766,
+      "gmv": 139869742
+    },
+    {
+      "day": "Sun",
+      "orders": 1726,
+      "gmv": 123419643
+    }
+  ],
+  "channel_trend": {
+    "Shopee": [
+      {
+        "month": "2026-01",
+        "gmv": 243075993
+      },
+      {
+        "month": "2026-02",
+        "gmv": 234016684
+      },
+      {
+        "month": "2026-03",
+        "gmv": 193358790
+      },
+      {
+        "month": "2026-04",
+        "gmv": 187460492
+      },
+      {
+        "month": "2026-05",
+        "gmv": 53623537
+      }
+    ],
+    "TikTok": [
+      {
+        "month": "2026-01",
+        "gmv": 48502112
+      },
+      {
+        "month": "2026-02",
+        "gmv": 38257378
+      },
+      {
+        "month": "2026-03",
+        "gmv": 40712863
+      },
+      {
+        "month": "2026-04",
+        "gmv": 34830577
+      },
+      {
+        "month": "2026-05",
+        "gmv": 50395363
+      }
+    ],
+    "Lazada": [
+      {
+        "month": "2026-01",
+        "gmv": 499170
+      },
+      {
+        "month": "2026-02",
+        "gmv": 851497
+      },
+      {
+        "month": "2026-03",
+        "gmv": 781109
+      },
+      {
+        "month": "2026-04",
+        "gmv": 514739
+      },
+      {
+        "month": "2026-05",
+        "gmv": 458787
+      }
+    ]
+  }
+}

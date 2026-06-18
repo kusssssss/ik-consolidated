@@ -1,0 +1,682 @@
+{
+  "monthly_platform": [
+    {
+      "month": "2026-01",
+      "platform": "Lazada",
+      "orders": 9,
+      "units": 46.0,
+      "gmv": 499170.0,
+      "aov": 55463.333333333336
+    },
+    {
+      "month": "2026-01",
+      "platform": "Shopee",
+      "orders": 2222,
+      "units": 21136.0,
+      "gmv": 243075993.0,
+      "aov": 109395.13636363637
+    },
+    {
+      "month": "2026-01",
+      "platform": "TikTok",
+      "orders": 777,
+      "units": 5107.0,
+      "gmv": 48502112.0,
+      "aov": 62422.28056628057
+    },
+    {
+      "month": "2026-02",
+      "platform": "Lazada",
+      "orders": 20,
+      "units": 62.0,
+      "gmv": 851497.0,
+      "aov": 42574.85
+    },
+    {
+      "month": "2026-02",
+      "platform": "Shopee",
+      "orders": 2427,
+      "units": 20001.0,
+      "gmv": 234016684.0,
+      "aov": 96422.20189534404
+    },
+    {
+      "month": "2026-02",
+      "platform": "TikTok",
+      "orders": 698,
+      "units": 3814.0,
+      "gmv": 38257378.0,
+      "aov": 54809.997134670484
+    },
+    {
+      "month": "2026-03",
+      "platform": "Lazada",
+      "orders": 16,
+      "units": 58.0,
+      "gmv": 781109.0,
+      "aov": 48819.3125
+    },
+    {
+      "month": "2026-03",
+      "platform": "Shopee",
+      "orders": 2303,
+      "units": 15748.0,
+      "gmv": 193358790.0,
+      "aov": 83959.52670429874
+    },
+    {
+      "month": "2026-03",
+      "platform": "TikTok",
+      "orders": 787,
+      "units": 3856.0,
+      "gmv": 40712863.0,
+      "aov": 51731.71918678526
+    },
+    {
+      "month": "2026-04",
+      "platform": "Lazada",
+      "orders": 13,
+      "units": 50.0,
+      "gmv": 514739.0,
+      "aov": 39595.307692307695
+    },
+    {
+      "month": "2026-04",
+      "platform": "Shopee",
+      "orders": 2141,
+      "units": 14594.0,
+      "gmv": 187460492.0,
+      "aov": 87557.44605324615
+    },
+    {
+      "month": "2026-04",
+      "platform": "TikTok",
+      "orders": 524,
+      "units": 2937.0,
+      "gmv": 34830577.0,
+      "aov": 66470.56679389313
+    },
+    {
+      "month": "2026-05",
+      "platform": "Lazada",
+      "orders": 13,
+      "units": 27.0,
+      "gmv": 458787.0,
+      "aov": 35291.307692307695
+    },
+    {
+      "month": "2026-05",
+      "platform": "Shopee",
+      "orders": 788,
+      "units": 4343.0,
+      "gmv": 53623537.0,
+      "aov": 68050.17385786802
+    },
+    {
+      "month": "2026-05",
+      "platform": "TikTok",
+      "orders": 860,
+      "units": 3737.0,
+      "gmv": 50395363.0,
+      "aov": 58599.25930232558
+    }
+  ],
+  "status_mix": [
+    {
+      "platform": "Lazada",
+      "status": "Cancelled",
+      "lines": 192,
+      "orders": 68
+    },
+    {
+      "platform": "Lazada",
+      "status": "Valid",
+      "lines": 243,
+      "orders": 71
+    },
+    {
+      "platform": "Shopee",
+      "status": "Cancelled",
+      "lines": 2748,
+      "orders": 1462
+    },
+    {
+      "platform": "Shopee",
+      "status": "Returned",
+      "lines": 75,
+      "orders": 34
+    },
+    {
+      "platform": "Shopee",
+      "status": "Valid",
+      "lines": 21229,
+      "orders": 9881
+    },
+    {
+      "platform": "TikTok",
+      "status": "Cancelled",
+      "lines": 1216,
+      "orders": 695
+    },
+    {
+      "platform": "TikTok",
+      "status": "Valid",
+      "lines": 6772,
+      "orders": 3646
+    }
+  ],
+  "cancel": [
+    {
+      "month": "2026-01",
+      "platform": "Lazada",
+      "Cancelled": 22.0,
+      "Returned": 0.0,
+      "Valid": 9.0
+    },
+    {
+      "month": "2026-01",
+      "platform": "Shopee",
+      "Cancelled": 333.0,
+      "Returned": 0.0,
+      "Valid": 2222.0
+    },
+    {
+      "month": "2026-01",
+      "platform": "TikTok",
+      "Cancelled": 158.0,
+      "Returned": 0.0,
+      "Valid": 777.0
+    },
+    {
+      "month": "2026-02",
+      "platform": "Lazada",
+      "Cancelled": 11.0,
+      "Returned": 0.0,
+      "Valid": 20.0
+    },
+    {
+      "month": "2026-02",
+      "platform": "Shopee",
+      "Cancelled": 357.0,
+      "Returned": 0.0,
+      "Valid": 2427.0
+    },
+    {
+      "month": "2026-02",
+      "platform": "TikTok",
+      "Cancelled": 123.0,
+      "Returned": 0.0,
+      "Valid": 698.0
+    },
+    {
+      "month": "2026-03",
+      "platform": "Lazada",
+      "Cancelled": 14.0,
+      "Returned": 0.0,
+      "Valid": 16.0
+    },
+    {
+      "month": "2026-03",
+      "platform": "Shopee",
+      "Cancelled": 365.0,
+      "Returned": 0.0,
+      "Valid": 2303.0
+    },
+    {
+      "month": "2026-03",
+      "platform": "TikTok",
+      "Cancelled": 170.0,
+      "Returned": 0.0,
+      "Valid": 787.0
+    },
+    {
+      "month": "2026-04",
+      "platform": "Lazada",
+      "Cancelled": 10.0,
+      "Returned": 0.0,
+      "Valid": 13.0
+    },
+    {
+      "month": "2026-04",
+      "platform": "Shopee",
+      "Cancelled": 304.0,
+      "Returned": 0.0,
+      "Valid": 2141.0
+    },
+    {
+      "month": "2026-04",
+      "platform": "TikTok",
+      "Cancelled": 70.0,
+      "Returned": 0.0,
+      "Valid": 524.0
+    },
+    {
+      "month": "2026-05",
+      "platform": "Lazada",
+      "Cancelled": 11.0,
+      "Returned": 0.0,
+      "Valid": 13.0
+    },
+    {
+      "month": "2026-05",
+      "platform": "Shopee",
+      "Cancelled": 103.0,
+      "Returned": 34.0,
+      "Valid": 788.0
+    },
+    {
+      "month": "2026-05",
+      "platform": "TikTok",
+      "Cancelled": 174.0,
+      "Returned": 0.0,
+      "Valid": 860.0
+    }
+  ],
+  "top_products": [
+    {
+      "product": "Kancing Lubang 4 LUSINAN Orli Button | Kancing Warna Warni Mewah Unik Aksesoris Kancing Blazer Dress Premium Button | Istana Kancing",
+      "units": 1502.0,
+      "revenue": 22084398.0,
+      "orders": 144
+    },
+    {
+      "product": "Kancing Kerang Putih LUSINAN | SEMUA UKURAN 14L 18L 16L 18L 20L 24L 28L 32L | Shell Button",
+      "units": 1114.0,
+      "revenue": 18523877.0,
+      "orders": 217
+    },
+    {
+      "product": "Tassel Premium Rumbai Tali Panjang 135cm Cantik Aksesoris Rumbai Hadiah | IstanaKancing.id",
+      "units": 1089.0,
+      "revenue": 15841058.0,
+      "orders": 139
+    },
+    {
+      "product": "Kancing 4 Lubang LUSINAN Orli Button | Kancing Warna Warni Mewah Unik Aksesoris Kancing Blazer Dress Premium Button | Istana Kancing",
+      "units": 1095.0,
+      "revenue": 14930907.0,
+      "orders": 152
+    },
+    {
+      "product": "Mutiara Jahit MGB ORI Matsuno Glass Beads Jepang 1/2 PON | Payet Bulat Bundar Jepang Bulat Whole Pearl Two Holes | Istana Kancing",
+      "units": 34.0,
+      "revenue": 14768490.0,
+      "orders": 22
+    },
+    {
+      "product": "Kristal Cangkang Rectangle Rhinestone 13x18mm Claw Grade A Kaca Glass Anti Karat Payet Bridal | Istana Kancing",
+      "units": 568.0,
+      "revenue": 14562793.0,
+      "orders": 89
+    },
+    {
+      "product": "Kancing Metal Premium Kancing Jamur Dallas 28mm 25mm 20mm 15mm 12.5mm 10mm Fancy Button | Istanakancing.id",
+      "units": 1713.0,
+      "revenue": 12343331.0,
+      "orders": 296
+    },
+    {
+      "product": "Kancing Gold Metal Impor GRADE A Anti Karat 30mm 25mm 20mm 15mm",
+      "units": 2249.0,
+      "revenue": 11885594.0,
+      "orders": 330
+    },
+    {
+      "product": "Kancing 4 Lubang SATUAN | Aksesoris Kancing Kemeja Blazer Kardigan Gamis Kancing Eceran Premium Button | Istana Kancing",
+      "units": 3390.0,
+      "revenue": 11477205.0,
+      "orders": 358
+    },
+    {
+      "product": "Kancing Cheongsam Satin Polos | Kancing Sanghai Jamie Premium Cheongsam | Istana Kancing",
+      "units": 1319.0,
+      "revenue": 10076480.0,
+      "orders": 144
+    },
+    {
+      "product": "Kancing Cetet Mewah Gold Silver Abu Hitam Ecer Gloss Doff Matte | Snap Button Fancy Boston | Istana Kancing",
+      "units": 1359.0,
+      "revenue": 9943293.0,
+      "orders": 143
+    },
+    {
+      "product": "Alat Pasang Hotfix Applicator | Solder Hotfix Untuk Memasang Payet Hotfix | Istana Kancing",
+      "units": 127.0,
+      "revenue": 9543660.0,
+      "orders": 122
+    },
+    {
+      "product": "MGB Payet Silverline ORI Bambu Patah 1 PON | Payet Mote Manik Jepang Asli Matsuno Glass Beads Grosir | Istana Kancing",
+      "units": 33.0,
+      "revenue": 8119707.0,
+      "orders": 23
+    },
+    {
+      "product": "Kancing Metal Premium Kancing Jamur Dallas 28mm 25mm 20mm 15mm 12.5mm 10mmPremium Button | Istana Kancing",
+      "units": 1311.0,
+      "revenue": 8046363.0,
+      "orders": 146
+    },
+    {
+      "product": "Kancing Lubang 4 LUSINAN Sean Button | Aksesoris Kancing Blazer Dress Mewah Unik Ringan Premium Button | Istana Kancing",
+      "units": 669.0,
+      "revenue": 7921520.0,
+      "orders": 21
+    },
+    {
+      "product": "Brooch Cindy | Aksesoris Pin Peniti Baju Hijab Mewah Unik Premium Pin | Istana Kancing",
+      "units": 127.0,
+      "revenue": 7886700.0,
+      "orders": 122
+    },
+    {
+      "product": "Kancing Mutiara Alicia Pearl | Kancing Unik Untuk Kebaya Kardigan Premium Button | Istana Kancing",
+      "units": 2558.0,
+      "revenue": 7527570.0,
+      "orders": 144
+    },
+    {
+      "product": "Kancing Cheongsam Satin Polos | Kancing Shanghai Jamie Premium Cheongsam | Istana Kancing",
+      "units": 944.0,
+      "revenue": 7361640.0,
+      "orders": 79
+    },
+    {
+      "product": "Tassel Hampers Premium Rumbai Tali Panjang 135cm Cantik Aksesoris Rumbai",
+      "units": 523.0,
+      "revenue": 7130750.0,
+      "orders": 65
+    },
+    {
+      "product": "Kancing Aston Metal Premium Logam 30mm 25mm 20mm 15mm 10mm | 1cm 2cm 3cm Fancy Button | Istana Kancing",
+      "units": 1150.0,
+      "revenue": 6485939.0,
+      "orders": 120
+    },
+    {
+      "product": "Kancing 4 Lubang LUSINAN Orli Button | Aksesoris Kancing Cantik Warna Warni Mewah Unik Blazer Dress Premium Button | Istanakancing.id",
+      "units": 431.0,
+      "revenue": 5971460.0,
+      "orders": 62
+    },
+    {
+      "product": "MGB Pearl Mutiara Jahit Asli Original Matsuno Glass Beads Metalik | Mote Manik-Manik Metalic Jepang Ecer | Istana Kancing",
+      "units": 221.0,
+      "revenue": 5963659.0,
+      "orders": 77
+    },
+    {
+      "product": "Kancing Lubang 4 LUSINAN Orli Button | Aksesoris Kancing Cantik Warna Warni Mewah Unik Blazer Dress Premium Button | Istanakancing.id",
+      "units": 449.0,
+      "revenue": 5957512.0,
+      "orders": 58
+    },
+    {
+      "product": "Kancing Payet Mutiara Premium Mewah | Mix Fancy Button | Kristal Crystal Rhinestone Button",
+      "units": 201.0,
+      "revenue": 5801452.0,
+      "orders": 31
+    },
+    {
+      "product": "Kancing 4 Lubang SATUAN | Kancing Kemeja Blazer Unik Premium Import MIx",
+      "units": 976.0,
+      "revenue": 5535228.0,
+      "orders": 140
+    }
+  ],
+  "top_skus": [
+    {
+      "sku": "HP-P-06G",
+      "units": 195.0,
+      "revenue": 11886362.0
+    },
+    {
+      "sku": "A-HOT-1P",
+      "units": 82.0,
+      "revenue": 6164774.0
+    },
+    {
+      "sku": "HA-CB-3Y",
+      "units": 761.0,
+      "revenue": 5873880.0
+    },
+    {
+      "sku": "A-HOT-1U",
+      "units": 75.0,
+      "revenue": 5740488.0
+    },
+    {
+      "sku": "HBR-BT-21G",
+      "units": 189.0,
+      "revenue": 5546222.0
+    },
+    {
+      "sku": "BT0015A-GM12",
+      "units": 769.0,
+      "revenue": 5502848.0
+    },
+    {
+      "sku": "YW-B-23-12-LUSIN",
+      "units": 344.0,
+      "revenue": 5101469.0
+    },
+    {
+      "sku": "ST-105",
+      "units": 48.0,
+      "revenue": 4710998.0
+    },
+    {
+      "sku": "HP-P-04G",
+      "units": 83.0,
+      "revenue": 4677888.0
+    },
+    {
+      "sku": "HBR-P-16G",
+      "units": 39.0,
+      "revenue": 4584382.0
+    },
+    {
+      "sku": "MGB-P-S3-1/2PON",
+      "units": 9.0,
+      "revenue": 4555675.0
+    },
+    {
+      "sku": "ST-17",
+      "units": 146.0,
+      "revenue": 4540239.0
+    },
+    {
+      "sku": "HA-CB-3B",
+      "units": 580.0,
+      "revenue": 4333395.0
+    },
+    {
+      "sku": "ST-102",
+      "units": 113.0,
+      "revenue": 4212230.0
+    },
+    {
+      "sku": "BT0022A-GM15",
+      "units": 831.0,
+      "revenue": 4094827.0
+    },
+    {
+      "sku": "HA-T134-09",
+      "units": 264.0,
+      "revenue": 4007399.0
+    },
+    {
+      "sku": "HA-T134-12",
+      "units": 253.0,
+      "revenue": 3985297.0
+    },
+    {
+      "sku": "ST-44",
+      "units": 126.0,
+      "revenue": 3961311.0
+    },
+    {
+      "sku": "HBR-P-16S",
+      "units": 33.0,
+      "revenue": 3907317.0
+    },
+    {
+      "sku": "YW-B-23-15-LUSIN",
+      "units": 239.0,
+      "revenue": 3765247.0
+    },
+    {
+      "sku": "JH-BT01-02W-LUSIN",
+      "units": 307.0,
+      "revenue": 3588103.0
+    },
+    {
+      "sku": "E-M01",
+      "units": 2.0,
+      "revenue": 3527400.0
+    },
+    {
+      "sku": "HA-CB-3BW",
+      "units": 460.0,
+      "revenue": 3486895.0
+    },
+    {
+      "sku": "JH-BT04-01BS-LUSIN",
+      "units": 294.0,
+      "revenue": 3400469.0
+    },
+    {
+      "sku": "HBR-P-14G",
+      "units": 24.0,
+      "revenue": 3391563.0
+    }
+  ],
+  "geography": [
+    {
+      "province": "DKI JAKARTA",
+      "orders": 3678,
+      "revenue": 329456238.0,
+      "units": 28228.0
+    },
+    {
+      "province": "JAWA BARAT",
+      "orders": 3243,
+      "revenue": 215417958.0,
+      "units": 20126.0
+    },
+    {
+      "province": "BANTEN",
+      "orders": 2398,
+      "revenue": 185075397.0,
+      "units": 17375.0
+    },
+    {
+      "province": "JAWA TIMUR",
+      "orders": 1309,
+      "revenue": 97820318.0,
+      "units": 7831.0
+    },
+    {
+      "province": "JAWA TENGAH",
+      "orders": 883,
+      "revenue": 53859621.0,
+      "units": 4270.0
+    },
+    {
+      "province": "BALI",
+      "orders": 249,
+      "revenue": 53466206.0,
+      "units": 3788.0
+    },
+    {
+      "province": "SUMATERA UTARA",
+      "orders": 209,
+      "revenue": 29156165.0,
+      "units": 2075.0
+    },
+    {
+      "province": "LAMPUNG",
+      "orders": 147,
+      "revenue": 16780875.0,
+      "units": 1150.0
+    },
+    {
+      "province": "SULAWESI SELATAN",
+      "orders": 97,
+      "revenue": 16330133.0,
+      "units": 1839.0
+    },
+    {
+      "province": "RIAU",
+      "orders": 152,
+      "revenue": 13948997.0,
+      "units": 704.0
+    },
+    {
+      "province": "KEPULAUAN RIAU",
+      "orders": 87,
+      "revenue": 13768772.0,
+      "units": 639.0
+    },
+    {
+      "province": "SUMATERA SELATAN",
+      "orders": 166,
+      "revenue": 13618087.0,
+      "units": 1025.0
+    },
+    {
+      "province": "DI YOGYAKARTA",
+      "orders": 142,
+      "revenue": 12667958.0,
+      "units": 1116.0
+    },
+    {
+      "province": "KALIMANTAN SELATAN",
+      "orders": 76,
+      "revenue": 9155322.0,
+      "units": 458.0
+    },
+    {
+      "province": "JAMBI",
+      "orders": 81,
+      "revenue": 8820073.0,
+      "units": 499.0
+    },
+    {
+      "province": "KALIMANTAN TIMUR",
+      "orders": 48,
+      "revenue": 7565826.0,
+      "units": 440.0
+    },
+    {
+      "province": "KALIMANTAN BARAT",
+      "orders": 66,
+      "revenue": 6638196.0,
+      "units": 474.0
+    },
+    {
+      "province": "SUMATERA BARAT",
+      "orders": 80,
+      "revenue": 4984695.0,
+      "units": 539.0
+    },
+    {
+      "province": "SULAWESI UTARA",
+      "orders": 25,
+      "revenue": 4267268.0,
+      "units": 324.0
+    },
+    {
+      "province": "NANGGROE ACEH DARUSSALAM (NAD)",
+      "orders": 38,
+      "revenue": 4161097.0,
+      "units": 226.0
+    }
+  ],
+  "totals": {
+    "line_items": 32475,
+    "valid_orders": 13598,
+    "gmv": 1127339091.0,
+    "units": 95516.0
+  }
+}

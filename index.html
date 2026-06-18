@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Istana Kancing — Marketplace Cockpit (Jan–May 2026)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+background:#f6f7f9;color:#1a1d21;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+border-bottom:2px solid #1a1d21;padding-bottom:14px;margin-bottom:6px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;font-weight:600}
+h1{font-size:27px;margin:4px 0 0;font-weight:700;letter-spacing:-.01em}
+.period{font-size:14px;color:#6b7280;margin-top:3px}
+.dl{display:inline-flex;align-items:center;gap:7px;background:#1a1d21;color:#fff;text-decoration:none;
+font-size:13px;font-weight:600;padding:9px 15px;border-radius:9px;white-space:nowrap}
+.dl:hover{background:#3a3f47}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:22px 0}
+.kpi{background:#fff;border:1px solid #e6e8ec;border-radius:13px;padding:15px 17px}
+.kpi .l{font-size:12px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:#9aa0a8;margin-top:3px}
+section{margin:34px 0 0}
+h2{font-size:18px;font-weight:700;margin:0 0 3px;letter-spacing:-.01em}
+.note{font-size:13.5px;color:#6b7280;margin:0 0 14px;max-width:760px}
+.card{background:#fff;border:1px solid #e6e8ec;border-radius:13px;padding:18px 18px 14px}
+.chartbox{position:relative;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:#6b7280;margin:0 0 10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #eef0f3}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#8a9099;font-weight:600;border-bottom:1.5px solid #d9dce1}
+td.pf{font-weight:600} .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+.neg{color:#c2410c} .pos{color:#0f766e;font-weight:600} .cov{color:#9aa0a8;font-size:12px}
+tr.tot td{border-top:2px solid #d9dce1;font-weight:700;background:#fafbfc}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.sig{background:#fff;border:1px solid #e6e8ec;border-left:4px solid #EE4D2D;border-radius:0 11px 11px 0;padding:14px 16px}
+.sig h3{font-size:14.5px;margin:0 0 5px;font-weight:700}
+.sig p{font-size:13px;color:#5b616a;margin:0}
+.sig .big{font-size:20px;font-weight:700;color:#1a1d21}
+.sig.warn{border-left-color:#dc2626} .sig.good{border-left-color:#0f766e} .sig.geo{border-left-color:#2563eb} .sig.prod{border-left-color:#7C3AED}
+footer{margin-top:46px;padding-top:16px;border-top:1px solid #e6e8ec;font-size:12.5px;color:#9aa0a8}
+.caveat{font-size:12.5px;color:#8a9099;background:#fbfbf8;border:1px solid #eceadf;border-radius:10px;padding:12px 15px;margin-top:14px}
+.pgroup{margin:0 0 18px}
+.pgh{display:flex;align-items:baseline;gap:10px;margin:0 0 9px;padding-bottom:6px;border-bottom:1px solid #e6e8ec}
+.pgt{font-size:14.5px;font-weight:700;color:#1a1d21}
+.pgs{font-size:12px;color:#9aa0a8}
+.hz{font-size:11px;color:#8a9099;text-transform:capitalize}
+.plays{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.play{background:#fff;border:1px solid #e6e8ec;border-radius:13px;padding:15px 17px;display:flex;flex-direction:column}
+.play-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.dim{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#8a9099}
+.impact{font-size:13px;font-weight:700;color:#0f766e;background:#e9f6f1;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.impact.soft{color:#6b7280;background:#f1f1ee}
+.play h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.play .ev{font-size:12.5px;color:#5b616a;margin:0 0 8px;line-height:1.5}
+.play .act{font-size:12.5px;color:#1a1d21;margin:0 0 11px;line-height:1.5}
+.play-f{display:flex;justify-content:space-between;font-size:11.5px;color:#9aa0a8;margin-top:auto;padding-top:8px;border-top:1px solid #f0f0f0}
+.statrow{display:flex;gap:22px;flex-wrap:wrap;margin:2px 0 4px}
+.statrow .b{font-size:23px;font-weight:700} .statrow .t{font-size:12px;color:#6b7280}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}h1{font-size:22px}.kpi .v{font-size:22px}.plays{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd">
+  <div>
+    <div class="brand">Istana Kancing · Marketplace cockpit</div>
+    <h1>Consolidated P&amp;L, fees &amp; optimization</h1>
+    <div class="period">Shopee · TikTok · Lazada — January to May 2026 · all figures in IDR</div>
+  </div>
+  <a class="dl" href="IK_Consolidated_Jan-May2026.xlsx" download>&#8681;&nbsp; Download Excel workbook</a>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Net revenue</div><div class="v">Rp 1.12 B</div><div class="s">settlement-report revenue</div></div>
+  <div class="kpi"><div class="l">Platform fees</div><div class="v" style="color:#c2410c">Rp 236 Jt</div><div class="s">21.2% blended take rate</div></div>
+  <div class="kpi"><div class="l">Net payout (cash)</div><div class="v" style="color:#0f766e">Rp 880 Jt</div><div class="s">released to seller</div></div>
+  <div class="kpi"><div class="l">GMV</div><div class="v">Rp 1.13 B</div><div class="s">valid orders</div></div>
+  <div class="kpi"><div class="l">Valid orders</div><div class="v">13,598</div><div class="s">Avg order Rp 83k</div></div>
+  <div class="kpi"><div class="l">Units sold</div><div class="v">95,516</div><div class="s">pieces shipped</div></div>
+  <div class="kpi"><div class="l">Cancelled / returned</div><div class="v" style="color:#dc2626">Rp 197 Jt</div><div class="s">lost would-be GMV (14.2% of orders)</div></div>
+  <div class="kpi"><div class="l">Repeat-buyer revenue</div><div class="v" style="color:#0f766e">50%</div><div class="s">of Shopee revenue (B2B/wholesale)</div></div>
+</div>
+
+<section>
+  <h2>Per-platform economics</h2>
+  <p class="note">Revenue, fees and payout come straight from each marketplace's settlement report (authoritative). Take rate = fees &divide; revenue.</p>
+  <div class="card"><table>
+    <thead><tr><th>Platform</th><th>Net revenue</th><th>Platform fees</th><th>Take</th><th>Net payout</th><th>Coverage</th></tr></thead>
+    <tbody><tr><td class='pf'><span class='dot' style='background:#EE4D2D'></span>Shopee</td><td>Rp 894 Jt</td><td class='neg'>Rp 189 Jt</td><td>21.1%</td><td class='pos'>Rp 705 Jt</td><td class='cov'>IK1 Jan–Apr + IK2 Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#10b981'></span>TikTok</td><td>Rp 222 Jt</td><td class='neg'>Rp 47 Jt</td><td>21.3%</td><td class='pos'>Rp 174 Jt</td><td class='cov'>Jan–May</td></tr><tr><td class='pf'><span class='dot' style='background:#3B82F6'></span>Lazada</td><td>Rp 1.4 Jt</td><td class='neg'>Rp 321k</td><td>22.6%</td><td class='pos'>Rp 1.1 Jt</td><td class='cov'>Jan–May</td></tr><tr class='tot'><td class='pf'>Total</td><td>Rp 1.12 B</td><td class='neg'>Rp 236 Jt</td><td>21.2%</td><td class='pos'>Rp 880 Jt</td><td class='cov'>Jan–May 2026</td></tr></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Monthly GMV by platform</h2>
+  <p class="note">Shopee &asymp; 81% of GMV, TikTok &asymp; 19%, Lazada minimal. May reflects IK2 only (no IK1 May order file).</p>
+  <div class="legend"><span><span class="sw" style="background:#EE4D2D"></span>Shopee</span><span><span class="sw" style="background:#10b981"></span>TikTok</span><span><span class="sw" style="background:#3B82F6"></span>Lazada</span></div>
+  <div class="card"><div class="chartbox" style="height:280px"><canvas id="cGmv" role="img" aria-label="Monthly GMV by platform"></canvas></div></div>
+</section>
+
+<div class="grid2" style="margin-top:34px">
+  <section style="margin:0">
+    <h2>Take rate is creeping up</h2>
+    <p class="note">Effective platform take rose ~2 pts in 5 months on both Shopee and TikTok.</p>
+    <div class="card"><div class="chartbox" style="height:240px"><canvas id="cTake" role="img" aria-label="Take rate trend"></canvas></div></div>
+  </section>
+  <section style="margin:0">
+    <h2>Cancellation / return rate</h2>
+    <p class="note">Cancel / return rate by platform — Lazada 48.9%, TikTok 16.0%, Shopee 13.1%.</p>
+    <div class="card"><div class="chartbox" style="height:240px"><canvas id="cCanc" role="img" aria-label="Cancellation rate by platform"></canvas></div></div>
+  </section>
+</div>
+
+<section>
+  <h2>Where the Rp 236 Jt in fees went</h2>
+  <p class="note">Shopee's <em>Biaya Administrasi + Layanan</em> alone is Rp 172 Jt — 73% of all fees paid across every platform. This is the #1 cost lever.</p>
+  <div class="card"><div class="chartbox" style="height:300px"><canvas id="cFees" role="img" aria-label="Largest fee components"></canvas></div></div>
+</section>
+
+<section>
+  <h2>The small-order fee trap</h2>
+  <p class="note">A fixed per-order processing fee means small baskets bleed margin: Shopee orders under Rp 20k pay <strong>30% in fees</strong> vs 20% for orders over Rp 250k. 5,288 orders sit in the two smallest bands. Lifting basket size is a direct fee-rate win.</p>
+  <div class="legend"><span><span class="sw" style="background:#EE4D2D"></span>Fee % of order value</span><span><span class="sw" style="background:#cbd5e1"></span>Share of total value</span></div>
+  <div class="card"><div class="chartbox" style="height:270px"><canvas id="cFbs" role="img" aria-label="Fee percent by order-size band"></canvas></div></div>
+</section>
+
+<div class="grid2" style="margin-top:34px">
+  <section style="margin:0">
+    <h2>Repeat buyers carry the business</h2>
+    <p class="note">Only 16% of Shopee buyers order more than once, yet they drive <strong>50% of revenue</strong> — a wholesale / konveksi restock base worth protecting.</p>
+    <div class="card"><div class="chartbox" style="height:230px"><canvas id="cRep" role="img" aria-label="Repeat-buyer revenue share by platform"></canvas></div></div>
+  </section>
+  <section style="margin:0">
+    <h2>Cancellations &amp; returns cost</h2>
+    <p class="note">Rp 197 Jt of would-be GMV cancelled or returned over 5 months — the largest controllable leak.</p>
+    <div class="card"><div class="chartbox" style="height:230px"><canvas id="cClost" role="img" aria-label="Lost GMV from cancellations by platform"></canvas></div></div>
+  </section>
+</div>
+
+<section>
+  <h2>Catalog is bloated — and AOV is falling</h2>
+  <p class="note">Of <strong>4,873 SKUs</strong>, just 1,269 (26%) drive 80% of GMV; <strong>2,782 near-dead SKUs</strong> (57% of the catalog) contribute only 9.3%. Meanwhile Shopee's average order fell from Rp 109k to Rp 68k.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="statrow">
+        <div><div class="b">4,873</div><div class="t">total SKUs</div></div>
+        <div><div class="b" style="color:#0f766e">1,269</div><div class="t">drive 80% of GMV</div></div>
+        <div><div class="b" style="color:#b91c1c">2,782</div><div class="t">near-dead (&lt;Rp100k/5mo)</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="chartbox" style="height:180px"><canvas id="cAov" role="img" aria-label="Shopee average order value by month"></canvas></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Top 10 products by GMV</h2>
+  <p class="note">Core is <em>kancing</em> (buttons) by the dozen/piece. <span style="color:#7C3AED;font-weight:600">Tassel, Mutiara &amp; Kristal</span> are premium attach-ons punching above their unit count.</p>
+  <div class="card"><div class="chartbox" style="height:330px"><canvas id="cProd" role="img" aria-label="Top products by GMV"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><table>
+    <thead><tr><th>#</th><th>Product</th><th>Units</th><th>GMV</th></tr></thead>
+    <tbody><tr><td>1</td><td>Kancing Lubang 4 LUSINAN Orli Button | Kancing Warna Warni Mew</td><td>1,502</td><td>Rp 22 Jt</td></tr><tr><td>2</td><td>Kancing Kerang Putih LUSINAN | SEMUA UKURAN 14L 18L 16L 18L 20</td><td>1,114</td><td>Rp 19 Jt</td></tr><tr><td>3</td><td>Tassel Premium Rumbai Tali Panjang 135cm Cantik Aksesoris Rumb</td><td>1,089</td><td>Rp 16 Jt</td></tr><tr><td>4</td><td>Kancing 4 Lubang LUSINAN Orli Button | Kancing Warna Warni Mew</td><td>1,095</td><td>Rp 15 Jt</td></tr><tr><td>5</td><td>Mutiara Jahit MGB ORI Matsuno Glass Beads Jepang 1/2 PON | Pay</td><td>34</td><td>Rp 15 Jt</td></tr><tr><td>6</td><td>Kristal Cangkang Rectangle Rhinestone 13x18mm Claw Grade A Kac</td><td>568</td><td>Rp 15 Jt</td></tr><tr><td>7</td><td>Kancing Metal Premium Kancing Jamur Dallas 28mm 25mm 20mm 15mm</td><td>1,713</td><td>Rp 12 Jt</td></tr><tr><td>8</td><td>Kancing Gold Metal Impor GRADE A Anti Karat 30mm 25mm 20mm 15m</td><td>2,249</td><td>Rp 12 Jt</td></tr><tr><td>9</td><td>Kancing 4 Lubang SATUAN | Aksesoris Kancing Kemeja Blazer Kard</td><td>3,390</td><td>Rp 11 Jt</td></tr><tr><td>10</td><td>Kancing Cheongsam Satin Polos | Kancing Sanghai Jamie Premium </td><td>1,319</td><td>Rp 10 Jt</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Revenue concentrates in Java — but baskets are bigger outside it</h2>
+  <p class="note">DKI Jakarta + Jawa Barat + Banten = 67% of GMV (Java &asymp; 82%). Yet outer islands carry 2–3&times; the basket: Bali, Sumatera Utara and Lampung average Rp 215k+ per order vs ~Rp 90k in Jakarta — small volume, premium value.</p>
+  <div class="grid2">
+    <div class="card"><div class="chartbox" style="height:300px"><canvas id="cGeo" role="img" aria-label="GMV by province"></canvas></div></div>
+    <div class="card"><div class="chartbox" style="height:300px"><canvas id="cGaov" role="img" aria-label="Average order value by province"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><table>
+    <thead><tr><th>#</th><th>Province</th><th>Orders</th><th>GMV</th><th>Share</th></tr></thead>
+    <tbody><tr><td>1</td><td>Dki Jakarta</td><td>3,678</td><td>Rp 329 Jt</td><td>30.0%</td></tr><tr><td>2</td><td>Jawa Barat</td><td>3,243</td><td>Rp 215 Jt</td><td>19.6%</td></tr><tr><td>3</td><td>Banten</td><td>2,398</td><td>Rp 185 Jt</td><td>16.9%</td></tr><tr><td>4</td><td>Jawa Timur</td><td>1,309</td><td>Rp 98 Jt</td><td>8.9%</td></tr><tr><td>5</td><td>Jawa Tengah</td><td>883</td><td>Rp 54 Jt</td><td>4.9%</td></tr><tr><td>6</td><td>Bali</td><td>249</td><td>Rp 53 Jt</td><td>4.9%</td></tr><tr><td>7</td><td>Sumatera Utara</td><td>209</td><td>Rp 29 Jt</td><td>2.7%</td></tr><tr><td>8</td><td>Lampung</td><td>147</td><td>Rp 17 Jt</td><td>1.5%</td></tr><tr><td>9</td><td>Sulawesi Selatan</td><td>97</td><td>Rp 16 Jt</td><td>1.5%</td></tr><tr><td>10</td><td>Riau</td><td>152</td><td>Rp 14 Jt</td><td>1.3%</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Optimization plays</h2>
+  <p class="note">20 quantified moves across 6 levers, grouped by where they act. Every impact figure was independently stress-tested against the source numbers — inflated claims (e.g. treating GMV as profit, or double-counting fixed fees) were cut to a defensible 5-month estimate. <strong>Impacts overlap and are not additive</strong> — several plays target the same small-basket orders. Treat them as a ranked menu, not a total. Full evidence, claimed-vs-verified, and the verification reasoning for each are in the Excel <em>Optimization</em> tab.</p>
+  <div class="pgroup"><div class="pgh"><span class="pgt">Product portfolio</span><span class="pgs">3 plays · up to Rp 35 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 35 Jt</span><span class="hz">30-day</span></div>
+        <h3>Force premium attach-ons onto kancing baskets</h3>
+        <p class="ev">Of 7,362 Shopee orders containing kancing (74.3% of valid baskets), only 484 (6.6%) also carry a premium attach-on. Kancing+attach baskets average 182,475 IDR vs 77,493 IDR for kancing-only -- a +104,982 IDR lift (2.35x). Premium attach-ons</p>
+        <p class="act"><strong>Do:</strong> On the top ~50 kancing listings (which carry the 7,362 orders), configure Shopee &#x27;Bundle Deal&#x27; / &#x27;Add-on Deal&#x27; pairing each kancing SKU with its 3 matched premium adjacencies (Kristal, Mutiara, Tassel) at a small bundle nudge (e.g. 5% off the attach-on when ad</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 2.0 Jt</span><span class="hz">30-day</span></div>
+        <h3>Double down on the 1,202 winners + premium-per-unit hero SKUs</h3>
+        <p class="ev">1,202 SKUs (27%) carry 80% of GMV. Within the top 10, premium low-volume heroes punch far above their unit count: Mutiara Jahit MGB did 4.56M GMV on just 9 units (~506k/unit); Sepatu Jahit payet tool 4.34M on 44 units; Brooch Cindy 9.39M on</p>
+        <p class="act"><strong>Do:</strong> Tag the 1,202 winners as &#x27;never-stockout&#x27; and set reorder alerts. Within them, flag the ~50 premium high-IDR-per-unit heroes (Mutiara/Brooch/Tassel/payet tooling) and concentrate Shopee ad/voucher budget there -- they carry large baskets that dilute the punish</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact soft'>ops / strategic</span><span class="hz">quarter</span></div>
+        <h3>Cull 2,588 dead SKUs into a tight ~1,200-winner catalog</h3>
+        <p class="ev">Raw Shopee data: 2,588 SKUs (59% of the 4,422 live catalog) each did &lt;100k GMV over 5 months, totaling only 95.9M = 10.5% of GMV. Meanwhile just 1,202 SKUs (27%) drive 80% of GMV. Consolidated catalog-wide: 2,782 dead SKUs = 9.3% of GMV.</p>
+        <p class="act"><strong>Do:</strong> Export the 2,588 &lt;100k-GMV SKU list. Auto-archive any SKU with 0 units in the last 90 days AND not purchased by a top-10 (B2B) customer. For the remainder, batch into a &#x27;clearance&#x27; tab to liquidate stock. Reinvest the freed listing/photo labor into enriching t</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div></div></div><div class="pgroup"><div class="pgh"><span class="pgt">Channel & geography</span><span class="pgs">4 plays · up to Rp 30 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 30 Jt</span><span class="hz">30-day</span></div>
+        <h3>Shift ad budget to TikTok and ride the proven May surge</h3>
+        <p class="ev">Shopee GMV fell from 243.1M (Jan) to 187.5M (Apr), -22.9% over a clean 4-month window (~18.5M/mo erosion), while TikTok rebounded from its 34.8M April trough to 50.4M in May (+45% MoM) on near-identical take rates (TikTok 21.3% vs Shopee 21</p>
+        <p class="act"><strong>Do:</strong> Pull the Jan-Apr Shopee ad-spend lines that are pushing into a declining channel; reallocate ~30% of that budget into TikTok Shop ads + affiliate commissions on the top-revenue SKUs (Tassel, Mutiara, Kristal premium attach-ons that carry high GMV/unit), and re</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 20 Jt</span><span class="hz">quarter</span></div>
+        <h3>Diagnose then defend Shopee&#x27;s 18.5M/mo bleed before reallocating away from it</h3>
+        <p class="ev">Shopee is still 81% of GMV (911M) but is losing ~18.5M/mo (Jan 243.1M to Apr 187.5M). Shopee AOV collapsed 109k to 68k over Jan-May — the decline is AOV-driven (basket shrink), not purely order count (orders held 2,222 to 2,141 Jan-Apr). Ha</p>
+        <p class="act"><strong>Do:</strong> First, decompose the AOV fall: pull Shopee order-line detail to confirm whether basket-size or unit-price drove 109k to 68k, and check if Shopee program-tier/star-seller status changed in Q1 (it gates the 172.5M admin+service fee AND search visibility). Then d</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 18 Jt</span><span class="hz">30-day</span></div>
+        <h3>Run geo-targeted ads into the 5 high-AOV outer-island provinces</h3>
+        <p class="ev">5 provinces (Bali AOV 215k, Sulsel 168k, KepRiau 158k, Sumut 140k, Lampung 114k) blend to a 164k AOV = 2.0x the national 83k, yet are only 789 orders / 5.8% of orders and 11.5% of GMV. By contrast 65% of GMV concentrates in 3 low-AOV Java p</p>
+        <p class="act"><strong>Do:</strong> Set up province-targeted Shopee/TikTok ad campaigns for Bali, Sulsel, Kepri, Sumut, Lampung featuring the high-GMV-per-unit premium attach-ons (Mutiara/Kristal/Tassel) that justify the 2x basket; offer a shipping-subsidy threshold (free ship over Rp150k) to pr</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact soft'>ops / strategic</span><span class="hz">quick</span></div>
+        <h3>Fold Lazada to free ops overhead, or fix it with a single bundle SKU</h3>
+        <p class="ev">Lazada is 0.3% of GMV (3.1M) and netted just Rp 1,073,307 cash across all 5 months (0.12% of the 880.4M total payout) — yet carries a 48.9% cancellation rate (68 of 139 orders cancelled, vs Shopee 13.1% / TikTok 16.0%) and only ~14 valid or</p>
+        <p class="act"><strong>Do:</strong> Decision: fold. Delist the full Lazada catalog, keep only the storefront placeholder, and reassign the SKU-sync/fulfilment attention to TikTok. If the owner wants to preserve presence, prune to the top 20 GMV SKUs as fixed bundles only — never the long tail — </p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div></div></div><div class="pgroup"><div class="pgh"><span class="pgt">Customer retention</span><span class="pgs">3 plays · up to Rp 16 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 16 Jt</span><span class="hz">quarter</span></div>
+        <h3>Launch a tiered B2B/reseller restock program for konveksi buyers</h3>
+        <p class="ev">On Shopee a repeat buyer is worth 5.2x a one-time buyer: Rp371,672 vs Rp71,192 over 5 months. 1,214 repeat buyers (15.8%) already drive 49.5% of Shopee revenue (Rp451.2M), and the top-10 customers alone = 9.6% of GMV = Rp87.5M, averaging Rp</p>
+        <p class="act"><strong>Do:</strong> Identify the ~1,214 repeat buyers + top-10 accounts from the order export (match by buyer username/phone), create a &#x27;Grosir/Reseller&#x27; tier with volume price-breaks on the lusinan (dozen) SKUs that already dominate the top-products list (Kancing Lubang 4 LUSINA</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 14 Jt</span><span class="hz">30-day</span></div>
+        <h3>Win back lapsed repeat buyers with a timed restock reminder</h3>
+        <p class="ev">1,214 Shopee repeat buyers each spent Rp371,672 over 5 months at orders_per_customer 1.29 — i.e. most placed only 2 orders then went quiet within the window. Repeat customers already supply 49.5% of revenue, so re-firing even a fraction of </p>
+        <p class="act"><strong>Do:</strong> Export repeat buyers with their last-order date, flag anyone with no order in 45+ days, and send a Shopee Chat / WhatsApp Broadcast restock nudge (&#x27;stok kancing lusinan ready, harga grosir&#x27;) with a small re-order voucher. Cash voucher subsidy is currently only</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 3.4 Jt</span><span class="hz">quarter</span></div>
+        <h3>Port the B2B restock motion to TikTok to close its repeat gap</h3>
+        <p class="ev">TikTok repeat-revenue share is 37.6% vs Shopee&#x27;s 49.5% — an 11.9pt gap on a Rp212.7M channel. TikTok repeat buyers (396) and repeat rate (13.3%) trail Shopee, yet TikTok GMV is the only channel growing (Rp34.8M Apr -&gt; Rp50.4M May), so the r</p>
+        <p class="act"><strong>Do:</strong> Replicate the same reseller-tier and restock-reminder playbook on TikTok Shop for the 396 TikTok repeat buyers, leaning on TikTok&#x27;s lower 2.8% seller-discount baseline and rising May traffic to seed the bulk-buyer funnel there before the channel matures.</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div></div></div><div class="pgroup"><div class="pgh"><span class="pgt">Pricing & AOV</span><span class="pgs">3 plays · up to Rp 14 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 14 Jt</span><span class="hz">30-day</span></div>
+        <h3>Restore Shopee AOV from the 68-88k floor back toward the 109k Jan baseline via lusinan/bundle defaults</h3>
+        <p class="ev">Shopee AOV fell from Rp109,395 (Jan) to Rp83,960 (Mar) / Rp87,557 (Apr) — a ~22k drop on a stable ~2,100-2,400 order/mo base (May 68k is IK2-only, understated). The top product is a LUSINAN (dozen) button at Rp22.1M rev / 1,502 units, and t</p>
+        <p class="act"><strong>Do:</strong> Audit the top-50 GMV SKUs; switch the default variant from satuan (single) to lusinan/half-lusinan where buyers are B2B (tailors/konveksi — supported by 49.5% rev-from-repeat and top-10 customers = 9.6% of rev). Add tiered &#x27;beli 5 lusin hemat&#x27; quantity pricing</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 12 Jt</span><span class="hz">quick</span></div>
+        <h3>Set a Rp 25k Shopee minimum-order / free-ship threshold to drain the &lt;Rp20k band</h3>
+        <p class="ev">The &lt;Rp20k band is 2,236 Shopee orders (avg Rp12,150 = Rp27.2M transacted) paying a 30.0% fee rate vs ~23.2% in the Rp20-50k band, because the fixed ~Rp1,250/order processing fee is ~10% of a 12k basket. Real cash voucher subsidy is only 1.</p>
+        <p class="act"><strong>Do:</strong> In Shopee Seller Centre, configure a store free-shipping / minimum-spend voucher at Rp25k (or raise the existing free-ship floor), and add a cart banner &#x27;Tambah Rp X untuk gratis ongkir&#x27;. Set the most-bought cheap SKUs (single-button satuan) to a 2-pack defaul</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 6.0 Jt</span><span class="hz">quarter</span></div>
+        <h3>Bundle premium attach-ons (Tassel / Mutiara / Kristal) onto button orders to lift mid-baskets one fee-band up</h3>
+        <p class="ev">There are 7,384 Shopee orders under Rp100k (2,236 + 3,052 + 2,096), and Tassel/Mutiara (pearls)/Kristal (rhinestone) are flagged as high-GMV-per-unit premium attach-ons. Moving a &lt;100k order up one band shifts fee from 23-30% toward the 20.</p>
+        <p class="act"><strong>Do:</strong> Create Shopee &#x27;Bundle Deal&#x27; / &#x27;Add-on Deal&#x27; pairings: every kancing listing offers a discounted Tassel/Mutiara/Kristal add-on. Use the &#x27;sering dibeli bersama&#x27; (frequently bought together) slot. Pilot on the 10-15 top button SKUs first and measure attach rate b</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div></div></div><div class="pgroup"><div class="pgh"><span class="pgt">Cancellations & returns</span><span class="pgs">4 plays · up to Rp 5.8 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 5.8 Jt</span><span class="hz">quick</span></div>
+        <h3>Eliminate seller-fault cancels to protect the Shopee star-seller fee tier</h3>
+        <p class="ev">74 Shopee orders worth Rp11.8M (8.0% of Shopee cancels) are pure seller fault: &#x27;Penjual gagal mengirimkan&#x27; (32 orders/Rp4.8M), &#x27;Penjual tidak mengatur pengiriman&#x27; (Rp2.4M), &#x27;Penjual tidak responsif&#x27; (Rp4.3M). Plus 4 TikTok seller-cancels (R</p>
+        <p class="act"><strong>Do:</strong> Audit why 32 orders hit &#x27;gagal mengirimkan&#x27; and 17 hit &#x27;tidak mengatur pengiriman&#x27; — almost always missed pickup-arrangement deadlines or stock-outs at pack time. Set a same-day pickup-scheduling SOP and a hard rule: never list a SKU as in-stock if it isn&#x27;t (c</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 4.0 Jt</span><span class="hz">quick</span></div>
+        <h3>Recover order-edit cancels with a same-SKU re-order rescue flow</h3>
+        <p class="ev">Shopee&#x27;s #1 controllable bucket: 734 cancelled orders worth Rp73.1M (49.5% of Shopee&#x27;s Rp147.6M cancelled GMV) carry reasons &#x27;Ubah Pesanan / Perlu mengubah pesanan / alamat / voucher / pembayaran sulit&#x27; — i.e. the buyer wanted the product b</p>
+        <p class="act"><strong>Do:</strong> Build a 2-line CS playbook: when a Shopee/TikTok order is cancelled with an &#x27;ubah pesanan/alamat/voucher&#x27; reason, the agent immediately messages the buyer in-app offering to recreate the order with the change. Pre-write 4 Bahasa templates (address change, qty </p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 3.6 Jt</span><span class="hz">30-day</span></div>
+        <h3>Kill the unpaid/payment-timeout leak with faster reminders + COD on small baskets</h3>
+        <p class="ev">Across all three platforms, &#x27;belum dibayar / terlambat membayar / melewati batas waktu pembayaran&#x27; auto-cancels total ~Rp58M: Shopee 448 orders/Rp47.4M (32.1% of Shopee cancels), TikTok 123 orders/Rp7.9M + pickup/system timeouts, Lazada 110</p>
+        <p class="act"><strong>Do:</strong> 1) Turn on COD/ShopeePay-later eligibility for low-value SKUs. 2) Set up a once-daily check of &#x27;unpaid&#x27; orders approaching the timeout and send a single in-app reminder. 3) On Lazada specifically (110/169 cancels are timeout), shorten nothing you can&#x27;t control</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact soft'>ops / strategic</span><span class="hz">30-day</span></div>
+        <h3>Fix or de-prioritize Lazada — 49% cancel rate on a 3M-GMV channel</h3>
+        <p class="ev">Lazada cancels 169 of 385 order-items (44% by count, 48.9%/Rp3.1M by GMV) — by far the worst rate vs Shopee 13.1% and TikTok 16.0%. 110 of those 169 (65%) are payment-timeout (&#x27;Melebihi batas waktu pembayaran&#x27;, Rp1.6M); the rest are &#x27;lebih </p>
+        <p class="act"><strong>Do:</strong> Decide explicitly: either (a) apply the COD + payment-reminder fix from Play 2 to Lazada and re-check the cancel rate in 30 days, or (b) keep Lazada in maintenance mode (no new SKU/marketing investment) since at 0.3% GMV it isn&#x27;t worth ops bandwidth. Do NOT sp</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div></div></div><div class="pgroup"><div class="pgh"><span class="pgt">Platform fees</span><span class="pgs">3 plays · up to Rp 2.7 Jt</span></div><div class="plays"><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 2.7 Jt</span><span class="hz">30-day</span></div>
+        <h3>Audit the Shopee program-tier / star-seller enrolment driving the 19.2% admin+service rate</h3>
+        <p class="ev">Shopee &#x27;Biaya Administrasi + Layanan&#x27; totals Rp172.45M across all blocks = 73% of all platform fees, and runs a near-constant 19.0-20.3% of revenue every single month (IK1 19.26%, IK2 Jan-May 19.0-20.3%) — the flatness proves it&#x27;s a fixed p</p>
+        <p class="act"><strong>Do:</strong> Pull the Shopee Seller Centre &#x27;Biaya &amp; Komisi&#x27; settings page for both IK1 and IK2 and screenshot every enrolled program (Bebas Ongkir/Gratis Ongkir XTRA, Program Gratis Ongkir, star-seller service fee, Shopee Ads/affiliate-linked service charges). For each, fi</p>
+        <div class="play-f"><span style="color:#0f766e">&#9679; low effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 1.6 Jt</span><span class="hz">30-day</span></div>
+        <h3>Set a Shopee minimum order / auto-bundle to kill the sub-Rp20k fee trap</h3>
+        <p class="ev">2,236 Shopee orders under Rp20k (implied AOV ~Rp12.6k) pay 30.0% in fees vs 19.6% on &gt;Rp250k orders — the gap is the fixed ~Rp1,395/order (Rp1,241 process + ~Rp154 transaction) crushing a tiny base. This bucket is only 3.1% of value (~Rp28.</p>
+        <p class="act"><strong>Do:</strong> In Shopee set a per-checkout minimum (e.g. Rp25-30k) or convert the worst sub-20k satuan SKUs (e.g. &#x27;Kancing 4 Lubang SATUAN&#x27;, 3,390 units across 358 orders) into minimum-quantity / lusinan-only listings so each transaction clears the fixed-fee drag. Add a &#x27;ta</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div><div class="play">
+        <div class="play-h"><span class='impact'>&asymp; Rp 1.0 Jt</span><span class="hz">quarter</span></div>
+        <h3>Recover AOV on Shopee to dilute the fixed-fee drag (offset the 109k-&gt;68k slide)</h3>
+        <p class="ev">Shopee AOV fell from Rp109k (Jan) to Rp68k (May) while order-process fee as a share of revenue rose from 1.20% at high-AOV IK1 (Jan-Apr) to 1.7-2.4% at lower-AOV IK2 — direct proof the fixed ~Rp1,395/order eats a bigger % as baskets shrink.</p>
+        <p class="act"><strong>Do:</strong> Steer the mix toward the high-GMV-per-unit attach-ons already proven in the catalog — Mutiara/MGB pearls (Rp14.8M from 34 units), Kristal rhinestone, Tassel — via bundle listings and &#x27;beli sekalian&#x27; cross-sells on the high-volume kancing pages, and lean into t</p>
+        <div class="play-f"><span style="color:#b45309">&#9679; medium effort</span><span>5-mo est.</span></div>
+      </div></div></div>
+</section>
+
+<div class="caveat">
+<strong>Method &amp; caveats.</strong> Net revenue / fees / payout are extracted from each platform's settlement report; GMV / units / orders from order exports (valid, non-cancelled). The two differ by design (settlement timing &amp; refunds). Shopee May = IK2 only (no IK1 May order file) — Shopee May is understated. Reconciled: Shopee detail-sheet payout Jan–Apr = Rp 658.7 Jt = IK1 480.8 + IK2 177.9 (exact). Figures are aggregated — no individual customer data. Source: raw 2026 marketplace exports, consolidated by re-runnable parsers.
+</div>
+
+<footer>
+  Istana Kancing · prepared for Audrey Theola · consolidated 32,475 order lines + 16 settlement / order files across 3 marketplaces · Jan–May 2026.
+  Full breakdown in the Excel workbook (8 tabs). Generated by the IK consolidation engine.
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const SH='#EE4D2D',TT='#10b981',LZ='#3B82F6';
+const txt='#6b7280',grid='rgba(0,0,0,0.06)';
+const MM=v=>'Rp '+v.toLocaleString('en-US')+' Jt';
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+const ML=["Jan", "Feb", "Mar", "Apr", "May"];
+new Chart(cGmv,{type:'bar',data:{labels:ML,datasets:[
+ {label:'Shopee',data:[243.1, 234.0, 193.4, 187.5, 53.6],backgroundColor:SH},
+ {label:'TikTok',data:[48.5, 38.3, 40.7, 34.8, 50.4],backgroundColor:TT},
+ {label:'Lazada',data:[0.5, 0.9, 0.8, 0.5, 0.5],backgroundColor:LZ}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.dataset.label+': '+MM(c.parsed.y)}}}}});
+new Chart(cTake,{type:'line',data:{labels:ML,datasets:[
+ {label:'Shopee',data:[20.9, 21.5, 21.8, 21.6, 22.6],borderColor:SH,backgroundColor:SH,tension:.3,borderWidth:2,pointRadius:3},
+ {label:'TikTok',data:[20.5, 20.5, 20.5, 22.5, 22.5],borderColor:TT,backgroundColor:TT,borderDash:[6,4],tension:.1,borderWidth:2,pointRadius:3}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'%'},suggestedMin:19,suggestedMax:24}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}});
+new Chart(cCanc,{type:'bar',data:{labels:['Shopee','TikTok','Lazada'],datasets:[{data:[13.1,16.0,48.9],backgroundColor:[SH,TT,LZ]}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'%'}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.parsed.y+'% cancelled/returned'}}}}});
+new Chart(cFees,{type:'bar',data:{labels:["Shopee admin + service", "TikTok commission", "Shopee order-processing", "TikTok exclusive-access", "TikTok order-processing", "Shopee promo/voucher", "Shopee commission", "Shopee transaction"],datasets:[{data:[172.5, 32.8, 12.2, 8.7, 4.4, 3.4, 2.2, 1.5],backgroundColor:["#EE4D2D", "#10b981", "#EE4D2D", "#10b981", "#10b981", "#EE4D2D", "#EE4D2D", "#EE4D2D"]}]},
+ options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}},y:{grid:{display:false},ticks:{color:txt,font:{size:11}}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>MM(c.parsed.x)}}}}});
+new Chart(cProd,{type:'bar',data:{labels:["Kancing Lubang 4 LUSINAN Orli Button | K\u2026", "Kancing Kerang Putih LUSINAN | SEMUA UKU\u2026", "Tassel Premium Rumbai Tali Panjang 135cm\u2026", "Kancing 4 Lubang LUSINAN Orli Button | K\u2026", "Mutiara Jahit MGB ORI Matsuno Glass Bead\u2026", "Kristal Cangkang Rectangle Rhinestone 13\u2026", "Kancing Metal Premium Kancing Jamur Dall\u2026", "Kancing Gold Metal Impor GRADE A Anti Ka\u2026", "Kancing 4 Lubang SATUAN | Aksesoris Kanc\u2026", "Kancing Cheongsam Satin Polos | Kancing \u2026"],datasets:[{data:[22.1, 18.5, 15.8, 14.9, 14.8, 14.6, 12.3, 11.9, 11.5, 10.1],backgroundColor:["#EE4D2D", "#EE4D2D", "#7C3AED", "#EE4D2D", "#7C3AED", "#7C3AED", "#EE4D2D", "#EE4D2D", "#EE4D2D", "#EE4D2D"]}]},
+ options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}},y:{grid:{display:false},ticks:{color:txt,font:{size:11}}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>MM(c.parsed.x)}}}}});
+new Chart(cGeo,{type:'bar',data:{labels:["Dki Jakarta", "Jawa Barat", "Banten", "Jawa Timur", "Jawa Tengah", "Bali", "Sumatera Utara", "Lampung", "Sulawesi Selatan", "Riau"],datasets:[{data:[329.5, 215.4, 185.1, 97.8, 53.9, 53.5, 29.2, 16.8, 16.3, 13.9],backgroundColor:'#2563eb'}]},
+ options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}},y:{grid:{display:false},ticks:{color:txt,font:{size:11}}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>MM(c.parsed.x)}}}}});
+new Chart(cFbs,{type:'bar',data:{labels:["< Rp 20k", "Rp 20\u201350k", "Rp 50\u2013100k", "Rp 100\u2013250k", "> Rp 250k"],datasets:[
+ {label:'Fee %',data:[30.0, 23.2, 21.4, 20.4, 19.6],backgroundColor:'#EE4D2D'},
+ {label:'Value share',data:[3.1, 11.3, 16.5, 27.4, 41.7],backgroundColor:'#cbd5e1'}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt,font:{size:11}}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'%'}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}});
+new Chart(cRep,{type:'bar',data:{labels:["Shopee", "TikTok"],datasets:[{data:[49.5, 37.6],backgroundColor:['#EE4D2D','#10b981']}]},
+ options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'%'},suggestedMax:60},y:{grid:{display:false},ticks:{color:txt}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>c.parsed.x+'% of revenue from repeat buyers'}}}}});
+new Chart(cClost,{type:'bar',data:{labels:["Shopee", "TikTok", "Lazada"],datasets:[{data:[149.8, 43.7, 3.1],backgroundColor:['#EE4D2D','#10b981','#3B82F6']}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>v+'M'}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>MM(c.parsed.y)+' lost GMV'}}}}});
+new Chart(cAov,{type:'line',data:{labels:["01", "02", "03", "04", "05"],datasets:[{label:'AOV',data:[109, 96, 84, 88, 68],borderColor:'#EE4D2D',backgroundColor:'#EE4D2D',tension:.3,borderWidth:2,pointRadius:3,fill:false}]},
+ options:{...base,scales:{x:{grid:{display:false},ticks:{color:txt}},y:{grid:{color:grid},ticks:{color:txt,callback:v=>'Rp '+v+'k'}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>'AOV Rp '+c.parsed.y+'k'}}}}});
+new Chart(cGaov,{type:'bar',data:{labels:["Dki Jakarta", "Jawa Barat", "Banten", "Jawa Timur", "Jawa Tengah", "Bali", "Sumatera Utara", "Lampung", "Sulawesi Selatan", "Riau"],datasets:[{data:[90, 66, 77, 75, 61, 215, 140, 114, 168, 92],backgroundColor:'#0f766e'}]},
+ options:{...base,indexAxis:'y',scales:{x:{grid:{color:grid},ticks:{color:txt,callback:v=>'Rp '+v+'k'}},y:{grid:{display:false},ticks:{color:txt,font:{size:11}}}},
+  plugins:{...base.plugins,tooltip:{callbacks:{label:c=>'AOV Rp '+c.parsed.x+'k'}}}}});
+</script>
+</body>
+</html>

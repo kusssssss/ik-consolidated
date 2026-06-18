@@ -1,0 +1,312 @@
+{
+  "shopee_summary": {
+    "IK1 (Jan-Apr)": {
+      "revenue_total": 607687172.0,
+      "subtotal_orders": 610185801.0,
+      "voucher_subsidy": -2498629.0,
+      "expense_total": -126918339.0,
+      "shipping_net": -264150.0,
+      "admin_service_total": -126654189.0,
+      "fee_commission_ams": -1230895.0,
+      "fee_administration": -55625122.0,
+      "fee_service": -61395314.0,
+      "fee_order_process": -7281051.0,
+      "fee_transaction": -1121807.0,
+      "net_payout": 480768833.0,
+      "period_from": "2026-01-01",
+      "period_to": "2026-04-30"
+    },
+    "IK2 Jan": {
+      "revenue_total": 67615964.0,
+      "subtotal_orders": 67851136.0,
+      "voucher_subsidy": -235172.0,
+      "expense_total": -14154828.0,
+      "shipping_net": -66600.0,
+      "admin_service_total": -14088228.0,
+      "fee_commission_ams": -196956.0,
+      "fee_administration": -6160587.0,
+      "fee_service": -6690523.0,
+      "fee_order_process": -975129.0,
+      "fee_transaction": -65033.0,
+      "net_payout": 53461136.0,
+      "period_from": "2026-01-01",
+      "period_to": "2026-01-31"
+    },
+    "IK2 Feb": {
+      "revenue_total": 67512982.0,
+      "subtotal_orders": 67716533.0,
+      "voucher_subsidy": -203551.0,
+      "expense_total": -14482565.0,
+      "shipping_net": -18300.0,
+      "admin_service_total": -14464265.0,
+      "fee_commission_ams": -245853.0,
+      "fee_administration": -6243070.0,
+      "fee_service": -6730127.0,
+      "fee_order_process": -1121315.0,
+      "fee_transaction": -123900.0,
+      "net_payout": 53030417.0,
+      "period_from": "2026-02-01",
+      "period_to": "2026-02-28"
+    },
+    "IK2 Mar": {
+      "revenue_total": 45206769.0,
+      "subtotal_orders": 45350513.0,
+      "voucher_subsidy": -143744.0,
+      "expense_total": -9852656.0,
+      "shipping_net": -20600.0,
+      "admin_service_total": -9832056.0,
+      "fee_commission_ams": -157519.0,
+      "fee_administration": -4187895.0,
+      "fee_service": -4491675.0,
+      "fee_order_process": -933011.0,
+      "fee_transaction": -61956.0,
+      "net_payout": 35354113.0,
+      "period_from": "2026-03-01",
+      "period_to": "2026-03-31"
+    },
+    "IK2 Apr": {
+      "revenue_total": 46076399.0,
+      "subtotal_orders": 46207169.0,
+      "voucher_subsidy": -130770.0,
+      "expense_total": -9935568.0,
+      "shipping_net": -33000.0,
+      "admin_service_total": -9902568.0,
+      "fee_commission_ams": -166042.0,
+      "fee_administration": -4268130.0,
+      "fee_service": -4566498.0,
+      "fee_order_process": -838102.0,
+      "fee_transaction": -63796.0,
+      "net_payout": 36140831.0,
+      "period_from": "2026-04-01",
+      "period_to": "2026-04-30"
+    },
+    "IK2 May": {
+      "revenue_total": 59655534.0,
+      "subtotal_orders": 59802034.0,
+      "voucher_subsidy": -146500.0,
+      "expense_total": -13476317.0,
+      "shipping_net": -31700.0,
+      "admin_service_total": -13444617.0,
+      "fee_commission_ams": -206509.0,
+      "fee_administration": -5530583.0,
+      "fee_service": -6561492.0,
+      "fee_order_process": -1069875.0,
+      "fee_transaction": -76158.0,
+      "net_payout": 46179217.0,
+      "period_from": "2026-05-01",
+      "period_to": "2026-05-31"
+    }
+  },
+  "lazada_monthly": [
+    {
+      "m": "2026-01",
+      "Biaya Afiliasi Bersponsor": -707.0,
+      "Biaya Free Shipping Max": -5941.0,
+      "Biaya Promosi Diskon LazKoin": -2768.0,
+      "Biaya Transaksi": -2251.0,
+      "Diskon LazKoin": -1900.0,
+      "Komisi": -7030.0,
+      "Omset Penjualan": 124936.0,
+      "Order Processing Fee": -3762.0,
+      "net_payout": 100577.0
+    },
+    {
+      "m": "2026-02",
+      "Biaya Afiliasi Bersponsor": -2838.0,
+      "Biaya Free Shipping Max": -15412.0,
+      "Biaya Promosi Diskon LazKoin": -9362.0,
+      "Biaya Transaksi": -6168.0,
+      "Diskon LazKoin": -3078.0,
+      "Komisi": -25116.0,
+      "Omset Penjualan": 341597.0,
+      "Order Processing Fee": -13685.0,
+      "net_payout": 265938.0
+    },
+    {
+      "m": "2026-03",
+      "Biaya Afiliasi Bersponsor": -4755.0,
+      "Biaya Free Shipping Max": -18653.0,
+      "Biaya Promosi Diskon LazKoin": -6407.0,
+      "Biaya Transaksi": -7216.0,
+      "Diskon LazKoin": -6297.0,
+      "Komisi": -29510.0,
+      "Omset Penjualan": 402666.0,
+      "Order Processing Fee": -17166.0,
+      "net_payout": 312662.0
+    },
+    {
+      "m": "2026-04",
+      "Biaya Afiliasi Bersponsor": -6025.0,
+      "Biaya Free Shipping Max": -11131.0,
+      "Biaya Promosi Diskon LazKoin": -4387.0,
+      "Biaya Transaksi": -4324.0,
+      "Diskon LazKoin": -3276.0,
+      "Komisi": -17757.0,
+      "Omset Penjualan": 240900.0,
+      "Order Processing Fee": -11491.0,
+      "net_payout": 182509.0
+    },
+    {
+      "m": "2026-05",
+      "Biaya Afiliasi Bersponsor": -3646.0,
+      "Biaya Free Shipping Max": -14284.0,
+      "Biaya Promosi Diskon LazKoin": -8684.0,
+      "Biaya Transaksi": -5047.0,
+      "Diskon LazKoin": -510.0,
+      "Komisi": -20920.0,
+      "Omset Penjualan": 277700.0,
+      "Order Processing Fee": -12988.0,
+      "net_payout": 211621.0
+    },
+    {
+      "m": "2026-06",
+      "Biaya Afiliasi Bersponsor": 0.0,
+      "Biaya Free Shipping Max": -1984.0,
+      "Biaya Promosi Diskon LazKoin": -1016.0,
+      "Biaya Transaksi": -555.0,
+      "Diskon LazKoin": 0.0,
+      "Komisi": -2342.0,
+      "Omset Penjualan": 30500.0,
+      "Order Processing Fee": -625.0,
+      "net_payout": 23978.0
+    }
+  ],
+  "tiktok_blocks": [
+    {
+      "period": "2026/01/01-2026/03/31",
+      "settlement": 107178725.0,
+      "revenue_total": 134828000.0,
+      "subtotal_after_disc": 139669562.0,
+      "seller_discount": -4173736.0,
+      "refund_subtotal": -4841562.0,
+      "fee_total": -28061963.0,
+      "fee_commission_platform": -11635562.0,
+      "fee_commission_dynamic": -7116141.0,
+      "fee_exclusive_access": -5381262.0,
+      "fee_order_process": -2760000.0,
+      "fee_affiliate": -807185.0,
+      "fee_affiliate_ads": -13679.0,
+      "shipping_self": -348134.0,
+      "adjustment": 412688.0
+    },
+    {
+      "period": "2026/04/01-2026/05/31",
+      "settlement": 67205790.0,
+      "revenue_total": 86726177.0,
+      "subtotal_after_disc": 91380375.0,
+      "seller_discount": -1839773.0,
+      "refund_subtotal": -4654198.0,
+      "fee_total": -19580612.0,
+      "fee_commission_platform": -7569497.0,
+      "fee_commission_dynamic": -5026732.0,
+      "fee_exclusive_access": -3312101.0,
+      "fee_order_process": -1615000.0,
+      "fee_affiliate": -581379.0,
+      "fee_affiliate_ads": -490.0,
+      "shipping_self": -933663.0,
+      "adjustment": 60225.0
+    }
+  ],
+  "monthly_trend": {},
+  "shopee_detail_monthly": [
+    {
+      "m": "2026-01",
+      "orders": 2135,
+      "net_payout": 178755036.0,
+      "gross_product": 829505759.0,
+      "fee_commission": -439649.0,
+      "fee_admin": -20488654.0,
+      "fee_service": -22629871.0,
+      "fee_process": -2643946.0,
+      "fee_transaction": -384000.0
+    },
+    {
+      "m": "2026-02",
+      "orders": 2403,
+      "net_payout": 188135501.0,
+      "gross_product": 342894563.0,
+      "fee_commission": -527524.0,
+      "fee_admin": -21876464.0,
+      "fee_service": -24023766.0,
+      "fee_process": -2985776.0,
+      "fee_transaction": -422944.0
+    },
+    {
+      "m": "2026-03",
+      "orders": 2259,
+      "net_payout": 147412559.0,
+      "gross_product": 192641639.0,
+      "fee_commission": -479462.0,
+      "fee_admin": -17239003.0,
+      "fee_service": -18779841.0,
+      "fee_process": -2802479.0,
+      "fee_transaction": -311005.0
+    },
+    {
+      "m": "2026-04",
+      "orders": 2186,
+      "net_payout": 144452234.0,
+      "gross_product": 188492655.0,
+      "fee_commission": -550630.0,
+      "fee_admin": -16880683.0,
+      "fee_service": -18440659.0,
+      "fee_process": -2716407.0,
+      "fee_transaction": -318543.0
+    },
+    {
+      "m": "2026-05",
+      "orders": 863,
+      "net_payout": 46179217.0,
+      "gross_product": 60934260.0,
+      "fee_commission": -206509.0,
+      "fee_admin": -5530583.0,
+      "fee_service": -6561492.0,
+      "fee_process": -1069875.0,
+      "fee_transaction": -76158.0
+    }
+  ],
+  "tiktok_detail_monthly": [
+    {
+      "m": "2025-12",
+      "orders": 87,
+      "net_payout": 3255940.0,
+      "revenue": 4069950.0,
+      "fee_total": -814010.0
+    },
+    {
+      "m": "2026-01",
+      "orders": 804,
+      "net_payout": 42722295.0,
+      "revenue": 52751139.0,
+      "fee_total": -10235844.0
+    },
+    {
+      "m": "2026-02",
+      "orders": 714,
+      "net_payout": 32708914.0,
+      "revenue": 41401441.0,
+      "fee_total": -8831915.0
+    },
+    {
+      "m": "2026-03",
+      "orders": 820,
+      "net_payout": 33674024.0,
+      "revenue": 43256166.0,
+      "fee_total": -9648442.0
+    },
+    {
+      "m": "2026-04",
+      "orders": 543,
+      "net_payout": 29305754.0,
+      "revenue": 37136467.0,
+      "fee_total": -7890938.0
+    },
+    {
+      "m": "2026-05",
+      "orders": 706,
+      "net_payout": 32717588.0,
+      "revenue": 42939014.0,
+      "fee_total": -10221426.0
+    }
+  ]
+}
