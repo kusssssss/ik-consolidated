@@ -64,6 +64,7 @@ tt_dyn=sum(abs(b["fee_commission_dynamic"]) for b in T)
 tt_excl=sum(abs(b["fee_exclusive_access"]) for b in T)               # opt-in
 tt_proc=sum(abs(b["fee_order_process"]) for b in T)
 tt_aff=sum(abs(b["fee_affiliate"])+abs(b["fee_affiliate_ads"]) for b in T)  # opt-in
+tt_gmvmax=sum(abs(b.get("fee_gmv_max",0)) for b in T)                       # opt-in (GMV Max ads)
 _fi=[("Shopee free-ship / promo XTRA  (opt-in)",sh_service,True),
      ("Shopee administration",sh_admin_only,False),
      ("Shopee order-processing",sh_proc,False),
@@ -73,6 +74,7 @@ _fi=[("Shopee free-ship / promo XTRA  (opt-in)",sh_service,True),
      ("TikTok order-processing",tt_proc,False),
      ("Shopee commission",sh_comm,False),
      ("TikTok affiliate  (opt-in)",tt_aff,True),
+     ("TikTok GMV Max ads  (opt-in)",tt_gmvmax,True),
      ("Shopee transaction",sh_txn,False)]
 _fi=sorted(_fi,key=lambda x:-x[1])
 fee_labels=[x[0] for x in _fi]; fee_vals=[m(x[1]) for x in _fi]

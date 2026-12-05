@@ -121,6 +121,7 @@ def parse_tiktok_laporan(path):
         "fee_order_process":       get("Biaya pemrosesan pesanan"),
         "fee_affiliate":           get("Komisi Afiliasi"),
         "fee_affiliate_ads":       get("Komisi Iklan Toko afiliasi"),
+        "fee_gmv_max":             get("Biaya iklan GMV Max"),
         "shipping_self":           get("Ongkir"),
         "adjustment":              get("Penyesuaian"),
     }
@@ -201,7 +202,7 @@ sh_core=sum(abs(v["fee_commission_ams"])+abs(v["fee_administration"])+abs(v["fee
 sh_prog=sum(abs(v["fee_service"]) for v in S.values()); sh_pay=sum(v["net_payout"] for v in S.values())
 tt_gmv=sum(b["subtotal_after_disc"] for b in T)
 tt_core=sum(abs(b["fee_commission_platform"])+abs(b["fee_commission_dynamic"])+abs(b["fee_order_process"]) for b in T)
-tt_prog=sum(abs(b["fee_exclusive_access"])+abs(b["fee_affiliate"])+abs(b["fee_affiliate_ads"])+abs(b["shipping_self"]) for b in T)
+tt_prog=sum(abs(b["fee_exclusive_access"])+abs(b["fee_affiliate"])+abs(b["fee_affiliate_ads"])+abs(b.get("fee_gmv_max",0))+abs(b["shipping_self"]) for b in T)
 tt_pay=sum(b["settlement"] for b in T)
 lz_gmv=sum(r.get("Omset Penjualan",0) for r in Lz)
 lz_core=sum(abs(r.get("Komisi",0))+abs(r.get("Biaya Transaksi",0))+abs(r.get("Order Processing Fee",0)) for r in Lz)

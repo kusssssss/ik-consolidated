@@ -186,6 +186,7 @@
       "fee_order_process": -2760000.0,
       "fee_affiliate": -807185.0,
       "fee_affiliate_ads": -13679.0,
+      "fee_gmv_max": 0.0,
       "shipping_self": -348134.0,
       "adjustment": 412688.0
     },
@@ -203,6 +204,7 @@
       "fee_order_process": -1615000.0,
       "fee_affiliate": -581379.0,
       "fee_affiliate_ads": -490.0,
+      "fee_gmv_max": -541750.0,
       "shipping_self": -933663.0,
       "adjustment": 60225.0
     }
@@ -323,12 +325,12 @@
     "TikTok": {
       "gross_sales": 231049937,
       "core_fees": 35722932,
-      "program_fees": 11377893,
-      "total_fees": 47100825,
+      "program_fees": 11919643,
+      "total_fees": 47642575,
       "net_payout": 174384515,
       "core_take": 15.5,
-      "program_take": 4.9,
-      "allin_take": 20.4
+      "program_take": 5.2,
+      "allin_take": 20.6
     },
     "Lazada": {
       "gross_sales": 1418299,
@@ -343,12 +345,12 @@
     "TOTAL": {
       "gross_sales": 1129581422,
       "core_fees": 134295529,
-      "program_fees": 101946583,
-      "total_fees": 236242112,
+      "program_fees": 102488333,
+      "total_fees": 236783862,
       "net_payout": 880416347,
       "core_take": 11.9,
-      "program_take": 9.0,
-      "allin_take": 20.9
+      "program_take": 9.1,
+      "allin_take": 21.0
     }
   }
 }
